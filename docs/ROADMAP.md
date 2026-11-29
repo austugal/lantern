@@ -224,3 +224,8 @@ Add a native visible-activity check before discovery-start side effects, both at
 ### 28 November 2026: repair lifecycle instrumentation build
 
 PR #51 passed Android APK, iOS, Flutter and existing emulator fixtures, but its new lifecycle test APK could not resolve conflicting AndroidX runner versions. Repair the debug/test dependency alignment without weakening assertions or altering transport behavior. Keep the PR unmerged until the new lifecycle gate passes. See [repair evidence](DEVELOPMENT-2026-11-28.md).
+
+
+### 29 November 2026: scope native lifecycle validation to the app
+
+The AndroidX alignment resolved the test build and both app lifecycle tests passed. The root Gradle task then unintentionally built vendor-plugin instrumentation APKs and failed a file_picker minSdk conflict. Run `:app:connectedDebugAndroidTest` to retain all Lantern app tests and their build dependencies without invoking vendor test suites. Existing smoke/Flutter gates remain required. See [validation repair evidence](DEVELOPMENT-2026-11-29.md).

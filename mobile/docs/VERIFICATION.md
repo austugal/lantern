@@ -1,5 +1,9 @@
 # Mobile verification record
 
+## 29 November 2026 — app lifecycle tests pass; task scope repaired
+
+[Run 46152098146](https://github.com/austugal/lantern/actions/runs/46152098146) passed Android APK, iOS and Flutter checks. Its emulator log confirms both app lifecycle tests completed with zero skipped/failed; the overall job subsequently failed while building a vendor-plugin test APK. Scope Gradle to the app task, preserving all app tests and existing gates. Fresh full CI remains required before merge. See [repair evidence](../../docs/DEVELOPMENT-2026-11-29.md).
+
 ## 28 November 2026 — lifecycle instrumentation dependency repair
 
 [PR #51 mobile run](https://github.com/austugal/lantern/actions/runs/46007265911) passed Android APK, both iOS builds and Flutter checks. The downloaded-APK smoke and existing Flutter native fixtures passed, but lifecycle instrumentation failed during dependency resolution before tests ran. No lifecycle pass is claimed. The repair preserves the gate and working releases; see [diagnosis and verification](../../docs/DEVELOPMENT-2026-11-28.md).

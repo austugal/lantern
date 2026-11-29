@@ -11,10 +11,11 @@ python3 tool/android_smoke.py build/emulator-apk/app-debug.apk build/emulator-ev
 cleanup_status=0
 adb uninstall org.austugal.lantern > build/emulator-evidence/uninstall.txt 2>&1 \
   || cleanup_status=$?
+# Run all app instrumentation tests, not dependency plugins' own test APKs.
 # Exercise native activity stop/start admission before Flutter integration fixtures.
 lifecycle_status=0
 if flutter build apk --debug; then
-  (cd android && ./gradlew connectedDebugAndroidTest) \
+  (cd android && ./gradlew :app:connectedDebugAndroidTest) \
     2>&1 | tee build/emulator-evidence/lifecycle-instrumentation.txt || lifecycle_status=$?
 else
   lifecycle_status=$?
