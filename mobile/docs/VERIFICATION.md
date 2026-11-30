@@ -1,5 +1,9 @@
 # Mobile verification record
 
+## 30 November 2026 — native foreground-admission milestone validated
+
+[PR #51](https://github.com/austugal/lantern/pull/51) passed full [mobile CI](https://github.com/austugal/lantern/actions/runs/46268556082) and [Python CI](https://github.com/austugal/lantern/actions/runs/46268556102), including both lifecycle instrumentation tests, Android emulator fixtures and both iOS builds. Merge `f76a94d7d7edfc7b241a01fbf0244ffce9e8742d` has the exact validated tree. Main publication and physical validation remain separate. See [integration evidence](../../docs/DEVELOPMENT-2026-11-30.md).
+
 ## 29 November 2026 — app lifecycle tests pass; task scope repaired
 
 [Run 46152098146](https://github.com/austugal/lantern/actions/runs/46152098146) passed Android APK, iOS and Flutter checks. Its emulator log confirms both app lifecycle tests completed with zero skipped/failed; the overall job subsequently failed while building a vendor-plugin test APK. Scope Gradle to the app task, preserving all app tests and existing gates. Fresh full CI remains required before merge. See [repair evidence](../../docs/DEVELOPMENT-2026-11-29.md).

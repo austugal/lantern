@@ -229,3 +229,8 @@ PR #51 passed Android APK, iOS, Flutter and existing emulator fixtures, but its 
 ### 29 November 2026: scope native lifecycle validation to the app
 
 The AndroidX alignment resolved the test build and both app lifecycle tests passed. The root Gradle task then unintentionally built vendor-plugin instrumentation APKs and failed a file_picker minSdk conflict. Run `:app:connectedDebugAndroidTest` to retain all Lantern app tests and their build dependencies without invoking vendor test suites. Existing smoke/Flutter gates remain required. See [validation repair evidence](DEVELOPMENT-2026-11-29.md).
+
+
+### 30 November 2026: complete native foreground-admission validation
+
+PR #51 passed Android APK/emulator, both lifecycle tests, both iOS builds, Flutter checks and Python CI, then merged as `f76a94d7d7edfc7b241a01fbf0244ffce9e8742d` with the exact validated tree. Main release publication remains separate. This completes native stopped-activity discovery admission; broader attempt isolation and physical validation remain open. See [integration evidence](DEVELOPMENT-2026-11-30.md).

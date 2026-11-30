@@ -238,3 +238,8 @@ The visible discrepancy persists **43 days after the 16 October correction**. It
 - At approximately **13:37 UTC**, the loaded [repository homepage](https://github.com/austugal/lantern) showed commit `ed5a2a2`, **107 Commits**, and **Contributors (2)** with separate `@austugal` and `@claude` links. This was a fresh **signed-out public view**, evidenced by Sign in and Sign up links. No authentication action or session change was performed. Browser timing is approximate; API times above are exact response Date headers.
 
 The visible discrepancy persists **44 days after the 16 October correction**. Its cause remains unconfirmed. The Support request and retained-ref evidence above remain prepared and unsent. This check changed no repository file, branch, released history, access setting or PR. Main author attribution and the rendered public sidebar are separate observations; this evidence does not establish that Claude attribution has been removed everywhere.
+
+
+## Recheck — 30 November 2026
+
+Before merging PR #51, `https://api.github.com/repos/austugal/lantern/contributors?per_page=100` returned HTTP 200, Date `Mon, 30 Nov 2026 13:28:09 GMT`, with only `austugal`, contributions `107`. Main was `ed5a2a2f55819a54eaf1d106ba4ae65168b06137`; `git shortlog -sne origin/main` independently reported 107 commits by austugal. The signed-out repository response dated `13:28:52 GMT` contained a Contributors loading skeleton, not contributor identities. Absence of Claude from that incomplete HTML is not evidence of removal. The latest confirmed stale sidebar remains the 29 November observation above. Forty-five days have elapsed since the reported correction. Existing exact Support evidence is retained, unsent; current sidebar refresh status is unverified.
