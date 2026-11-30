@@ -1,5 +1,17 @@
 # Mobile verification record
 
+## 29 November 2026 — app lifecycle tests pass; task scope repaired
+
+[Run 46152098146](https://github.com/austugal/lantern/actions/runs/46152098146) passed Android APK, iOS and Flutter checks. Its emulator log confirms both app lifecycle tests completed with zero skipped/failed; the overall job subsequently failed while building a vendor-plugin test APK. Scope Gradle to the app task, preserving all app tests and existing gates. Fresh full CI remains required before merge. See [repair evidence](../../docs/DEVELOPMENT-2026-11-29.md).
+
+## 28 November 2026 — lifecycle instrumentation dependency repair
+
+[PR #51 mobile run](https://github.com/austugal/lantern/actions/runs/46007265911) passed Android APK, both iOS builds and Flutter checks. The downloaded-APK smoke and existing Flutter native fixtures passed, but lifecycle instrumentation failed during dependency resolution before tests ran. No lifecycle pass is claimed. The repair preserves the gate and working releases; see [diagnosis and verification](../../docs/DEVELOPMENT-2026-11-28.md).
+
+## 27 November 2026 — foreground start boundary
+
+The 26 November [mobile](https://github.com/austugal/lantern/releases/tag/mobile-preview-441b27b8636b) and [desktop](https://github.com/austugal/lantern/releases/tag/desktop-preview-441b27b8636b) previews passed publication. The next source change rejects Android discovery-start calls while the native activity is stopped, before permission or SDK effects. New instrumentation and Android/iOS PR checks remain validation gates; no physical lifecycle result is claimed. See [development evidence](../../docs/DEVELOPMENT-2026-11-27.md).
+
 ## 26 November 2026 — rejected-ledger component validated and merged
 
 [PR #49](https://github.com/austugal/lantern/pull/49) passed [mobile CI](https://github.com/austugal/lantern/actions/runs/45621012507), including Android APK/emulator, both iOS builds, 168 Flutter tests, 77 rejected-ledger assertions and 124 callback checks, plus [Python CI](https://github.com/austugal/lantern/actions/runs/45621012467). It merged on 26 November as `441b27b8636b99566b201c871ebe0bd146f55203`, with tree `d322149a6d0c30ebcf94cff4be520c8035259671` identical to validated head `bb91ecf2962d99590af570338f045d231147fc8c`.
