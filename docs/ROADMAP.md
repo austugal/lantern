@@ -234,3 +234,8 @@ The AndroidX alignment resolved the test build and both app lifecycle tests pass
 ### 30 November 2026: complete native foreground-admission validation
 
 PR #51 passed Android APK/emulator, both lifecycle tests, both iOS builds, Flutter checks and Python CI, then merged as `f76a94d7d7edfc7b241a01fbf0244ffce9e8742d` with the exact validated tree. Main release publication remains separate. This completes native stopped-activity discovery admission; broader attempt isolation and physical validation remain open. See [integration evidence](DEVELOPMENT-2026-11-30.md).
+
+
+### 1 December 2026: recover main mobile publication
+
+Main Android validation failed before compilation when Maven Central returned HTTP 429 for Kotlin dependencies. iOS, Flutter, Python and desktop release validation passed. Retry only failed jobs on the unchanged validated runtime; emulator and publication remain required. Recovery completed: attempt 3 passed every mobile gate and published on 1 December at 20:09:33 UTC, verified on 2 December. The release-readiness milestone is closed; full same-peer isolation and physical testing remain open. See [diagnosis and completion evidence](DEVELOPMENT-2026-12-01.md).
