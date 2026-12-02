@@ -248,3 +248,7 @@ Before merging PR #51, `https://api.github.com/repos/austugal/lantern/contributo
 ## Recheck — 1 December 2026
 
 Main `5937862df68a62e21a0aabda6eb5a5fa940da359` has 109 austugal-authored commits according to local shortlog. The contributors endpoint `https://api.github.com/repos/austugal/lantern/contributors?per_page=100` returned HTTP 200, Date `Tue, 01 Dec 2026 13:13:32 GMT`, only austugal with 109 contributions. The public repository HTML at `13:13:39 GMT` contained a Contributors loading skeleton, so it cannot establish removal. Last confirmed stale-sidebar evidence remains 29 November; the correction was 46 days ago. Existing Support draft and evidence remain unsent. No history or account changes were made.
+
+## Recheck — 2 December 2026
+
+Contributors REST returned HTTP 200 at **13:15:49 GMT**, listing only `austugal` with 109 contributions. Fetched main `5937862df68a62e21a0aabda6eb5a5fa940da359` has 109 austugal-authored commits in `git shortlog -sn`. The signed-out public HTML again returned a Contributors loading skeleton, so this check cannot establish whether the rendered sidebar refreshed. The last positively confirmed stale-sidebar observation remains 29 November. The exact Support request above remains prepared and unsent; no removal claim, history rewrite or access change is made.

@@ -2,7 +2,7 @@
 
 ## 1 December 2026 — main release retry after Maven rate limiting
 
-Main Android job failed on dependency-download HTTP 429 responses before compilation; emulator/publication were skipped. Both iOS builds and Flutter checks passed, as did Python and desktop publication. A failed-jobs-only retry on unchanged commit `f76a94d7d7edfc7b241a01fbf0244ffce9e8742d` is requested; no new mobile release pass is claimed. See [recovery evidence](../../docs/DEVELOPMENT-2026-12-01.md).
+Main Android job failed on dependency-download HTTP 429 responses before compilation; emulator/publication were skipped. Both iOS builds and Flutter checks passed, as did Python and desktop publication. Recovery verified on 2 December: [attempt 3](https://github.com/austugal/lantern/actions/runs/46428834285/attempts/3) passed Android build/emulator, Flutter, both iOS builds and publication on unchanged commit `f76a94d7d7edfc7b241a01fbf0244ffce9e8742d`. Attempt 2 had a cancelled emulator job. The [mobile preview](https://github.com/austugal/lantern/releases/tag/mobile-preview-f76a94d7d7ed) published on 1 December at 20:09:33 UTC. See [recovery evidence](../../docs/DEVELOPMENT-2026-12-01.md).
 
 ## 30 November 2026 — native foreground-admission milestone validated
 

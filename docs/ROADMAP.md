@@ -238,4 +238,4 @@ PR #51 passed Android APK/emulator, both lifecycle tests, both iOS builds, Flutt
 
 ### 1 December 2026: recover main mobile publication
 
-Main Android validation failed before compilation when Maven Central returned HTTP 429 for Kotlin dependencies. iOS, Flutter, Python and desktop release validation passed. Retry only failed jobs on the unchanged validated runtime; emulator and publication remain required. Recovery is pending. See [diagnosis and action](DEVELOPMENT-2026-12-01.md).
+Main Android validation failed before compilation when Maven Central returned HTTP 429 for Kotlin dependencies. iOS, Flutter, Python and desktop release validation passed. Retry only failed jobs on the unchanged validated runtime; emulator and publication remain required. Recovery completed: attempt 3 passed every mobile gate and published on 1 December at 20:09:33 UTC, verified on 2 December. The release-readiness milestone is closed; full same-peer isolation and physical testing remain open. See [diagnosis and completion evidence](DEVELOPMENT-2026-12-01.md).
