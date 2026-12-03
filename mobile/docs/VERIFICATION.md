@@ -2,7 +2,7 @@
 
 ## 3 December 2026 — guardian-response failure isolation
 
-The proposed controller change fences delayed guardian-response failures by connection epoch and peer. Regression checks cover same/different-peer reconnection after accept/decline and current-session failure. Native Android/iOS PR validation is a separate gate; no physical testing or new background capability is claimed. See [development evidence](../../docs/DEVELOPMENT-2026-12-03.md).
+The proposed controller change fences delayed guardian-response failures by connection epoch and peer. Regression checks cover same/different-peer reconnection after accept/decline and current-session failure. Hosted Flutter analyzer and 174 tests passed, including all six new regression cases. Native Android/iOS PR validation remains a separate gate; no physical testing or new background capability is claimed. See [development evidence](../../docs/DEVELOPMENT-2026-12-03.md).
 
 ## 1 December 2026 — main release retry after Maven rate limiting
 
