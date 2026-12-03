@@ -255,6 +255,8 @@ class LanternController extends ChangeNotifier {
     if (!guardianRequested) {
       return;
     }
+    final epoch = _epoch;
+    final peer = connected;
     guardianRequested = false;
     _servingGuardian = accept;
     try {
@@ -262,10 +264,15 @@ class LanternController extends ChangeNotifier {
         Packet('guardianResponse', newId(), {'accepted': accept}),
       );
     } catch (e) {
+      if (_disposed || _epoch != epoch || connected != peer) {
+        return;
+      }
       _servingGuardian = false;
       error = describe(e);
     }
-    _notify();
+    if (!_disposed && _epoch == epoch && connected == peer) {
+      _notify();
+    }
   }
 
   void armCheckIn(Duration duration) {

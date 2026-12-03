@@ -239,3 +239,7 @@ PR #51 passed Android APK/emulator, both lifecycle tests, both iOS builds, Flutt
 ### 1 December 2026: recover main mobile publication
 
 Main Android validation failed before compilation when Maven Central returned HTTP 429 for Kotlin dependencies. iOS, Flutter, Python and desktop release validation passed. Retry only failed jobs on the unchanged validated runtime; emulator and publication remain required. Recovery completed: attempt 3 passed every mobile gate and published on 1 December at 20:09:33 UTC, verified on 2 December. The release-readiness milestone is closed; full same-peer isolation and physical testing remain open. See [diagnosis and completion evidence](DEVELOPMENT-2026-12-01.md).
+
+### 3 December 2026: guardian consent across reconnection
+
+Guard failed guardian-response submission by the captured connection epoch and peer, so an old failure cannot revoke consent or overwrite errors in a later connection. Current-session failure still revokes the unconfirmed role. This is a bounded workplace/session reliability fix; native transport and broader same-peer callback isolation remain unchanged. See [development evidence](DEVELOPMENT-2026-12-03.md). Native PR validation and physical tests remain separate gates.

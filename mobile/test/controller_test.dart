@@ -500,4 +500,73 @@ void main() {
       },
     );
   }
+
+  for (final accept in [true, false]) {
+    for (final nextPeer in ['peer', 'new-peer']) {
+      test(
+        'late guardian ${accept ? 'accept' : 'decline'} failure preserves fresh consent for $nextPeer',
+        () async {
+          final delayed = _DelayedTransport();
+          final source = FakeLocation();
+          final controller = LanternController(delayed, source, FakeProfile());
+          void receive(String kind, {String id = 'peer'}) => delayed.emit(
+            'data',
+            id: id,
+            data: Packet(kind, newId(), {}).encode(),
+          );
+          try {
+            await controller.initialize();
+            await controller.start();
+            delayed.emit('invitation');
+            await controller.respond(true);
+            delayed.emit('connected');
+            receive('guardianRequest');
+            delayed.heldMethods.add('send');
+            final oldResponse = controller.respondGuardian(accept);
+            await controller.disconnect();
+            delayed.heldMethods.clear();
+            delayed.emit('invitation', id: nextPeer);
+            await controller.respond(true);
+            delayed.emit('connected', id: nextPeer);
+            // Reconnection alone must not restore the former consent.
+            receive('guardianAlert', id: nextPeer);
+            expect(controller.incomingAlert, isEmpty);
+            receive('guardianRequest', id: nextPeer);
+            await controller.respondGuardian(true);
+            delayed.pending['send']!.completeError(
+              StateError('Old guardian response failed'),
+            );
+            await oldResponse;
+            expect(controller.connected?.id, nextPeer);
+            expect(controller.error, isEmpty);
+            receive('guardianAlert', id: nextPeer);
+            expect(controller.incomingAlert, contains('assistance'));
+          } finally {
+            controller.dispose();
+            await delayed.stream.close();
+            await source.stream.close();
+          }
+        },
+      );
+    }
+
+    test(
+      'current guardian ${accept ? 'accept' : 'decline'} failure revokes local role',
+      () async {
+        await connect();
+        transport.emit(
+          'data',
+          data: Packet('guardianRequest', newId(), {}).encode(),
+        );
+        transport.failMethod = 'send';
+        await c.respondGuardian(accept);
+        expect(c.error, isNotEmpty);
+        transport.emit(
+          'data',
+          data: Packet('guardianAlert', newId(), {}).encode(),
+        );
+        expect(c.incomingAlert, isEmpty);
+      },
+    );
+  }
 }
