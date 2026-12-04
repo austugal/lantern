@@ -252,3 +252,11 @@ Main `5937862df68a62e21a0aabda6eb5a5fa940da359` has 109 austugal-authored commit
 ## Recheck — 2 December 2026
 
 Contributors REST returned HTTP 200 at **13:15:49 GMT**, listing only `austugal` with 109 contributions. Fetched main `5937862df68a62e21a0aabda6eb5a5fa940da359` has 109 austugal-authored commits in `git shortlog -sn`. The signed-out public HTML again returned a Contributors loading skeleton, so this check cannot establish whether the rendered sidebar refreshed. The last positively confirmed stale-sidebar observation remains 29 November. The exact Support request above remains prepared and unsent; no removal claim, history rewrite or access change is made.
+
+## Recheck — 3 December 2026
+
+Contributors REST returned HTTP 200 at **13:48:45 GMT**, listing only `austugal` with 110 contributions. Fetched main `672f8214c1821b81b01c9e38a4dde60dc51188b5` has 109 commits under author name `austugal` and one under `Tiago Fitas <forevertiago@gmail.com>` (the 2 December documentation squash), not a new contributor account. The public HTML again returned a Contributors loading skeleton. The current rendered sidebar cannot be verified; the last positive stale-Claude observation remains 29 November. The exact Support draft above remains prepared and unsent. No released history or access settings were changed.
+
+## Recheck — 4 December 2026
+
+Contributors REST returned HTTP 200 at **13:26:14 GMT**, listing only `austugal` with 110 contributions. Fetched main `672f8214c1821b81b01c9e38a4dde60dc51188b5` still has 109 commits under `austugal` and one under `Tiago Fitas <forevertiago@gmail.com>`. Public HTML again returned a Contributors loading skeleton, so current rendered-sidebar removal is unverified. The last positive stale-Claude observation remains 29 November. The exact Support draft above is prepared and unsent; released history, visibility and access remain unchanged.
