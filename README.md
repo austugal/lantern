@@ -135,7 +135,7 @@ Desktop includes signed invitations and safety-number verification, encrypted me
 - The instructions are **help text, not an AI assistant**. Online AI, local AI and telephone-style conversation are ideas for future work, not current features.
 - No Wi-Fi password bypass, covert phone access, account intrusion or tracking someone through their phone number, email or username.
 
-Lantern is an experimental preview. Do not use it as your only emergency communication system. An alert receipt is not a human response, and mobile guardian alerts do not currently have receipt confirmation. A pending reliability change isolates failed guardian-consent responses from later connections; see [development evidence](docs/DEVELOPMENT-2026-12-03.md).
+Lantern is an experimental preview. Do not use it as your only emergency communication system. An alert receipt is not a human response, and mobile guardian alerts do not currently have receipt confirmation. The guardian-response isolation fix passed Android/emulator, iOS and Flutter PR validation on 3 December; main release publication remains separate. It prevents a delayed failure from an earlier connection revoking fresh consent. See [development evidence](docs/DEVELOPMENT-2026-12-03.md).
 
 ## Privacy and security
 
