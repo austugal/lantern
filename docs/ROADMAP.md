@@ -243,3 +243,7 @@ Main Android validation failed before compilation when Maven Central returned HT
 ### 3 December 2026: guardian consent across reconnection
 
 Guard failed guardian-response submission by the captured connection epoch and peer, so an old failure cannot revoke consent or overwrite errors in a later connection. Current-session failure still revokes the unconfirmed role. This is a bounded workplace/session reliability fix; native transport and broader same-peer callback isolation remain unchanged. See [development evidence](DEVELOPMENT-2026-12-03.md). On 4 December, full PR validation was verified: Android APK/emulator, both iOS builds, 174 Flutter tests and Python CI passed. This completes the guardian-response isolation validation milestone. Main publication and physical tests remain separate gates.
+
+### 5 December 2026: location-send failure ownership
+
+The 4 December guardian-isolation mobile and desktop releases passed publication. The next bounded reliability change guards a failed location-send completion by the sharing epoch and connected peer, so an earlier failure cannot cancel a later explicit sharing session or send it a stop notice. Current-session failure still stops sharing. See [development evidence](DEVELOPMENT-2026-12-05.md); native PR validation and physical tests remain separate gates.
