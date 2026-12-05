@@ -569,4 +569,93 @@ void main() {
       },
     );
   }
+
+  for (final restart in ['sharing', 'same-peer', 'different-peer']) {
+    test(
+      'old location send failure preserves fresh opt-in after $restart restart',
+      () async {
+        final delayed = _DelayedTransport();
+        final source = FakeLocation();
+        final controller = LanternController(delayed, source, FakeProfile());
+        int revocations() {
+          var count = 0;
+          for (final call in delayed.calls) {
+            if (call.$1 != 'send') {
+              continue;
+            }
+            final packet = Packet.decode(call.$2!['data'] as String);
+            if (packet?.kind == 'locationStop') {
+              count++;
+            }
+          }
+          return count;
+        }
+
+        try {
+          await controller.initialize();
+          await controller.start();
+          delayed.emit('invitation');
+          await controller.respond(true);
+          delayed.emit('connected');
+          await controller.startSharing();
+          delayed.heldMethods.add('send');
+          source.stream.add(const Fix(38.6, -9.1, 10));
+          final oldSend = delayed.pending['send']!;
+          delayed.heldMethods.clear();
+          final nextPeer = restart == 'different-peer' ? 'new-peer' : 'peer';
+          if (restart == 'sharing') {
+            await controller.stopSharing();
+          } else {
+            await controller.disconnect();
+            delayed.emit('invitation', id: nextPeer);
+            await controller.respond(true);
+            delayed.emit('connected', id: nextPeer);
+          }
+          expect(controller.sharing, isFalse);
+          expect(source.stream.hasListener, isFalse);
+          // Restarting sharing always requires a fresh explicit opt-in.
+          await controller.startSharing();
+          final deadline = controller.shareUntil;
+          final stops = revocations();
+          oldSend.completeError(StateError('Old location send failed'));
+          await Future<void>.delayed(Duration.zero);
+          expect(controller.connected?.id, nextPeer);
+          expect(controller.sharing, isTrue);
+          expect(controller.shareUntil, deadline);
+          expect(source.stream.hasListener, isTrue);
+          expect(controller.error, isEmpty);
+          expect(revocations(), stops);
+          source.stream.add(const Fix(38.7, -9.2, 10));
+          final sent = delayed.calls.last;
+          expect(sent.$1, 'send');
+          expect(sent.$2!['id'], nextPeer);
+          final packet = Packet.decode(sent.$2!['data'] as String);
+          expect(packet?.kind, 'location');
+        } finally {
+          controller.dispose();
+          await delayed.stream.close();
+          await source.stream.close();
+        }
+      },
+    );
+  }
+
+  test(
+    'current location send failure stops sharing and reports error',
+    () async {
+      await connect();
+      await c.startSharing();
+      transport.failMethod = 'send';
+      location.stream.add(const Fix(38.6, -9.1, 10));
+      await Future<void>.delayed(Duration.zero);
+      expect(c.sharing, isFalse);
+      expect(c.shareUntil, isNull);
+      expect(location.stream.hasListener, isFalse);
+      expect(c.error, isNotEmpty);
+      final sends = transport.calls.where((call) => call.$1 == 'send').length;
+      location.stream.add(const Fix(38.7, -9.2, 10));
+      final after = transport.calls.where((call) => call.$1 == 'send').length;
+      expect(after, sends);
+    },
+  );
 }

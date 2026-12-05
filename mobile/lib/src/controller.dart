@@ -1368,6 +1368,13 @@ class LanternController extends ChangeNotifier {
                 'accuracy': fix.accuracy,
               }),
             ).catchError((Object e) {
+              if (_disposed ||
+                  !sharing ||
+                  epoch != _locationEpoch ||
+                  connected?.id != peer ||
+                  !foreground) {
+                return;
+              }
               error = describe(e);
               unawaited(stopSharing());
             }),
