@@ -15,3 +15,5 @@ Four regression cases cover Stop/Start sharing in one connection, reconnecting t
 The contributor API lists only austugal; public HTML does not establish whether the sidebar refreshed. [Support evidence](CONTRIBUTOR-SUPPORT-EVIDENCE-2026-10-29.md) is prepared and unsent.
 
 Local verification: 136 Python tests, Ruff lint/format and strict mypy passed. Whitespace checks passed. Mobile tests await hosted execution; no local Flutter result is claimed.
+
+[PR #55](https://github.com/austugal/lantern/pull/55) is draft. Initial mobile run 47526850027 stopped at Dart formatting in the new test helper, before analysis/tests. The standalone Dart 3.9.2 formatter (no Flutter bootstrap, analytics disabled) inserted the required blank line; formatting then passed for both changed Dart files. The standalone protocol runner passed 10,019 checks; this is not Flutter/native/device evidence. Hosted validation is restarted at `728367a2cf90b09344cf1674abe5754da97366ae`. Independent read-only review found no code/test blocker. All 128 relative documentation links resolve.
