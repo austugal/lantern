@@ -590,6 +590,7 @@ void main() {
           }
           return count;
         }
+
         try {
           await controller.initialize();
           await controller.start();
