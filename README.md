@@ -135,7 +135,7 @@ Desktop includes signed invitations and safety-number verification, encrypted me
 - The instructions are **help text, not an AI assistant**. Online AI, local AI and telephone-style conversation are ideas for future work, not current features.
 - No Wi-Fi password bypass, covert phone access, account intrusion or tracking someone through their phone number, email or username.
 
-Lantern is an experimental preview. Do not use it as your only emergency communication system. An alert receipt is not a human response, and mobile guardian alerts do not currently have receipt confirmation. The guardian-response isolation fix passed Android/emulator, iOS and Flutter PR validation on 3 December; main release publication remains separate. It prevents a delayed failure from an earlier connection revoking fresh consent. See [development evidence](docs/DEVELOPMENT-2026-12-03.md).
+Lantern is an experimental preview. Do not use it as your only emergency communication system. An alert receipt is not a human response, and mobile guardian alerts do not currently have receipt confirmation. The guardian-response isolation fix passed Android/emulator, iOS and Flutter validation and published in the [4 December mobile preview](https://github.com/austugal/lantern/releases/tag/mobile-preview-6f6f6b89f849). It prevents a delayed failure from an earlier connection revoking fresh consent. See [development evidence](docs/DEVELOPMENT-2026-12-03.md).
 
 ## Privacy and security
 
@@ -143,7 +143,7 @@ Lantern is an experimental preview. Do not use it as your only emergency communi
 
 - **Encrypted communication:** desktop messages are signed and encrypted; nearby mobile sessions use the native platform's encrypted transport. Optional MeshCore radio mode uses its radio/channel security instead; public and hashtag channels are not private.
 - **Explicit consent:** people accept connections; location sharing and guardian roles require separate choices.
-- **Limited exposure:** location sharing expires, stale positions are removed, and mobile sessions end when the app backgrounds.
+- **Limited exposure:** location sharing expires, stale positions are removed, and mobile sessions end when the app backgrounds. The location-send ownership fix passed Android/emulator, iOS and 178 Flutter tests: delayed failures from earlier sharing sessions cannot cancel fresh opt-in. Main release publication remains separate; see [verification](mobile/docs/VERIFICATION.md).
 - **Reviewable releases:** download from this repository's release pages. The mobile release includes `SHA256SUMS.txt` for file-integrity checking; checksums do not prove a file is harmless.
 - **Verified checks:** 136 Python tests and 168 Flutter tests passed, and Android, iOS and desktop builds completed. These checks cannot guarantee that every device or real-world scenario is safe.
 
