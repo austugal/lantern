@@ -4,7 +4,7 @@
 
 Main [mobile CI](https://github.com/austugal/lantern/actions/runs/47343976232), [Python CI](https://github.com/austugal/lantern/actions/runs/47343976305) and [desktop CI](https://github.com/austugal/lantern/actions/runs/47343976039) passed at `6f6f6b89f849a0a94c271af3d72611ae1ac6c952`. The [mobile preview](https://github.com/austugal/lantern/releases/tag/mobile-preview-6f6f6b89f849) published 4 December at 13:45:52 UTC; desktop published at 13:29:32 UTC. The pinned physical baseline stays unchanged.
 
-The next source change isolates location-send failures from later sharing sessions. Regression and native validation evidence is tracked in the [development record](../../docs/DEVELOPMENT-2026-12-05.md); no physical or background result is claimed.
+The location-send ownership fix passed [mobile CI](https://github.com/austugal/lantern/actions/runs/47527060522) and [Python CI](https://github.com/austugal/lantern/actions/runs/47527060475) at `728367a2cf90b09344cf1674abe5754da97366ae`, verified 6 December: analyzer, 178 Flutter tests, Android APK/emulator and both iOS builds passed. Later PR commits change documentation only. Main publication remains separate. See the [development record](../../docs/DEVELOPMENT-2026-12-05.md); no physical or background result is claimed.
 
 ## 3 December 2026 — guardian-response failure isolation
 
