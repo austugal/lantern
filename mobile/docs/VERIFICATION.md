@@ -4,7 +4,7 @@
 
 Main [mobile](https://github.com/austugal/lantern/actions/runs/47653165131), [Python](https://github.com/austugal/lantern/actions/runs/47653165115) and [desktop](https://github.com/austugal/lantern/actions/runs/47653165055) workflows passed at `a58833174bc4558b0756a01216f7499c1bf0adfd`. The [mobile preview](https://github.com/austugal/lantern/releases/tag/mobile-preview-a58833174bc4) published on 6 December at 13:28:34 UTC; desktop at 13:09:45 UTC. The pinned physical baseline stays unchanged.
 
-The next source change fences navigation permission completion and prevents new navigation after disposal. Hosted Flutter/native results remain required before merge. See [development evidence](../../docs/DEVELOPMENT-2026-12-07.md).
+The next source change fences navigation permission completion and prevents new navigation after disposal. Hosted formatting, analyzer and 183 Flutter tests passed, including all five new cases. Android is building and iOS is queued in [PR #56 mobile CI](https://github.com/austugal/lantern/actions/runs/47830858302); native results remain required before merge. See [development evidence](../../docs/DEVELOPMENT-2026-12-07.md).
 
 ## 5 December 2026 — published guardian fix; location-send ownership
 
