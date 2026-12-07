@@ -71,7 +71,7 @@ jobs:
         run: |
           tag="desktop-preview-${RELEASE_SHA:0:12}"
           cat > release-notes.md <<'NOTES'
-          Experimental Lantern 0.3 desktop preview for consent-based encrypted LAN messaging.
+          Lantern Comms desktop developer preview for consent-based encrypted LAN messaging.
 
           Download the ZIP for your operating system, extract it, and run Lantern (Lantern.exe on Windows). On macOS/Linux you may need chmod +x Lantern. These binaries are not code-signed or notarized; this is a developer preview.
 
@@ -84,5 +84,5 @@ jobs:
           if gh release view "$tag" > /dev/null 2>&1; then
             echo "This commit already has a release."
           else
-            gh release create "$tag" downloads/*.zip --target "$RELEASE_SHA" --prerelease --title "Lantern 0.3 desktop preview" --notes-file release-notes.md
+            gh release create "$tag" downloads/*.zip --target "$RELEASE_SHA" --prerelease --title "Lantern Comms" --notes-file release-notes.md
           fi
