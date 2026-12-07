@@ -1,5 +1,11 @@
 # Mobile verification record
 
+## 7 December 2026 — published location fix; navigation permission ownership
+
+Main [mobile](https://github.com/austugal/lantern/actions/runs/47653165131), [Python](https://github.com/austugal/lantern/actions/runs/47653165115) and [desktop](https://github.com/austugal/lantern/actions/runs/47653165055) workflows passed at `a58833174bc4558b0756a01216f7499c1bf0adfd`. The [mobile preview](https://github.com/austugal/lantern/releases/tag/mobile-preview-a58833174bc4) published on 6 December at 13:28:34 UTC; desktop at 13:09:45 UTC. The pinned physical baseline stays unchanged.
+
+The next source change fences navigation permission completion and prevents new navigation after disposal. Hosted Flutter/native results remain required before merge. See [development evidence](../../docs/DEVELOPMENT-2026-12-07.md).
+
 ## 5 December 2026 — published guardian fix; location-send ownership
 
 Main [mobile CI](https://github.com/austugal/lantern/actions/runs/47343976232), [Python CI](https://github.com/austugal/lantern/actions/runs/47343976305) and [desktop CI](https://github.com/austugal/lantern/actions/runs/47343976039) passed at `6f6f6b89f849a0a94c271af3d72611ae1ac6c952`. The [mobile preview](https://github.com/austugal/lantern/releases/tag/mobile-preview-6f6f6b89f849) published 4 December at 13:45:52 UTC; desktop published at 13:29:32 UTC. The pinned physical baseline stays unchanged.
