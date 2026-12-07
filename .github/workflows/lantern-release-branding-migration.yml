@@ -1,0 +1,67 @@
+name: Normalise existing Lantern release display text
+on:
+  push:
+    branches: [maintenance/lantern-release-branding]
+    paths: [.github/workflows/lantern-release-branding-migration.yml]
+permissions:
+  contents: write
+jobs:
+  rename-display-text:
+    if: github.repository == 'austugal/lantern'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Update titles and the old desktop opener only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: python
+        run: |
+          import json
+          import os
+          import re
+          import subprocess
+
+          repo = os.environ["GH_REPO"]
+          assert repo == "austugal/lantern"
+
+          def api(*args):
+              return subprocess.check_output(["gh", "api", *args], text=True)
+
+          titles = {
+              "desktop": ("Lantern 0.3 desktop preview", "Lantern Comms"),
+              "mobile": ("Lantern mobile developer preview", "Lantern Comms"),
+          }
+          from_line = "Experimental Lantern 0.3 desktop preview for consent-based encrypted LAN messaging."
+          to_line = "Lantern Comms desktop developer preview for consent-based encrypted LAN messaging."
+
+          def change(release):
+              if release["draft"] or not release["prerelease"]:
+                  return {}
+              tag = release["tag_name"]
+              match = re.fullmatch(r"(desktop|mobile)-preview-[0-9a-f]{12}", tag)
+              if not match:
+                  return {}
+              mode = match.group(1)
+              old, new = titles[mode]
+              if release["name"] != old:
+                  return {}
+              out = {"name": new}
+              body = release["body"] or ""
+              if mode == "desktop" and from_line in body:
+                  out["body"] = body.replace(from_line, to_line, 1)
+              return out
+
+          pages = json.loads(api("--paginate", "--slurp", f"repos/{repo}/releases?per_page=100"))
+          for release in (row for page in pages for row in page):
+              update = change(release)
+              if not update:
+                  continue
+              release_id = release["id"]
+              result = subprocess.run(
+                  ["gh", "api", "--method", "PATCH", f"repos/{repo}/releases/{release_id}", "--input", "-"],
+                  input=json.dumps(update), text=True, check=True, capture_output=True,
+              )
+              saved = json.loads(result.stdout)
+              assert all(saved[field] == value for field, value in update.items()), release_id
+              assert saved["tag_name"] == release["tag_name"] and saved["prerelease"] == release["prerelease"]
+              print(f"Renamed {saved['tag_name']}", flush=True)
