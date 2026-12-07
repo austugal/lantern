@@ -18,6 +18,10 @@ The current mobile preview connects **two phones of the same platform with both 
 
 ## How Lantern fits together
 
+[![Animated Lantern Comms architecture cutaway: discover and confirm a same-platform peer, send a nearby message and receive an app receipt. Both mobile apps must stay open.](assets/lantern-architecture-cutaway.svg)](assets/lantern-architecture-cutaway.svg)
+
+*Amber packets carry messages; mint packets are app receipts. The centre represents session logic on the two phones, not a server. Select the diagram to zoom or inspect the SVG. Motion respects your reduced-motion setting.*
+
 ![Lantern capability map: nearby messages and receipts, work requests, field tools and offline reference. Foreground only, one same-platform peer; physical validation pending.](assets/lantern-capability-map.svg)
 
 This “second brain” view organises the available tools; it is not an AI assistant or a permanent message archive. [Start the two-Android-phone validation](docs/ANDROID-BASELINE-WALKTHROUGH.md).
