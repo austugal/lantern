@@ -18,6 +18,10 @@ The current mobile preview connects **two phones of the same platform with both 
 
 ## How Lantern fits together
 
+[![Animated Lantern Comms architecture cutaway: discover and confirm a same-platform peer, send a nearby message and receive an app receipt. Both mobile apps must stay open.](assets/lantern-architecture-cutaway.svg)](assets/lantern-architecture-cutaway.svg)
+
+*Amber packets carry messages; mint packets are app receipts. The centre represents session logic on the two phones, not a server. Select the diagram to zoom or inspect the SVG. Motion respects your reduced-motion setting.*
+
 ![Lantern capability map: nearby messages and receipts, work requests, field tools and offline reference. Foreground only, one same-platform peer; physical validation pending.](assets/lantern-capability-map.svg)
 
 This “second brain” view organises the available tools; it is not an AI assistant or a permanent message archive. [Start the two-Android-phone validation](docs/ANDROID-BASELINE-WALKTHROUGH.md).
@@ -72,7 +76,7 @@ Android connects to Android; iPhone connects to iPhone. Each mobile session supp
 
 Open **Field tools → Compass · find north** for the magnetic compass, or **Calculator & measurements** for offline calculations. Hold the phone flat, away from metal and magnets. The compass requires a heading sensor and stops when left or interrupted. It does not start GPS or send coordinates. Magnetic north differs from the true-north bearings calculated between GPS points. Measurements use dimensions you enter; this is not a camera tape measure or calibrated screen ruler.
 
-Navigation gives a direction and straight-line distance, **not a road route or a safe path**. Mobile GPS requires permission and a usable fix. Desktop browser location may depend on an online provider; manually entered coordinates are supported and labelled.
+Navigation gives a direction and straight-line distance, **not a road route or a safe path**. Mobile GPS requires permission and a usable fix. Desktop browser location may depend on an online provider; manually entered coordinates are supported and labelled. Navigation permission failures from an earlier attempt no longer overwrite a later attempt after Stop or a background interruption. The fix passed Android/emulator, both iOS builds and 183 Flutter tests; see [verification](mobile/docs/VERIFICATION.md) for publication status.
 
 The mobile map can save roads, building outlines and landmarks around a GPS position (about 500 metres) for offline viewing. It is a basic local map, not a complete city download or a live disaster map. Saving an area requires internet beforehand and confirmation to send its coordinate to the map-data provider. Online maps are opt-in. Saved areas remain on the phone until deleted. See [maps and finding a colleague](docs/MAPS.md).
 
