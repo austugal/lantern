@@ -76,7 +76,7 @@ Android connects to Android; iPhone connects to iPhone. Each mobile session supp
 
 Open **Field tools → Compass · find north** for the magnetic compass, or **Calculator & measurements** for offline calculations. Hold the phone flat, away from metal and magnets. The compass requires a heading sensor and stops when left or interrupted. It does not start GPS or send coordinates. Magnetic north differs from the true-north bearings calculated between GPS points. Measurements use dimensions you enter; this is not a camera tape measure or calibrated screen ruler.
 
-Navigation gives a direction and straight-line distance, **not a road route or a safe path**. Mobile GPS requires permission and a usable fix. Desktop browser location may depend on an online provider; manually entered coordinates are supported and labelled.
+Navigation gives a direction and straight-line distance, **not a road route or a safe path**. Mobile GPS requires permission and a usable fix. Desktop browser location may depend on an online provider; manually entered coordinates are supported and labelled. Navigation permission failures from an earlier attempt no longer overwrite a later attempt after Stop or a background interruption. The fix passed Android/emulator, both iOS builds and 183 Flutter tests; see [verification](mobile/docs/VERIFICATION.md) for publication status.
 
 The mobile map can save roads, building outlines and landmarks around a GPS position (about 500 metres) for offline viewing. It is a basic local map, not a complete city download or a live disaster map. Saving an area requires internet beforehand and confirmation to send its coordinate to the map-data provider. Online maps are opt-in. Saved areas remain on the phone until deleted. See [maps and finding a colleague](docs/MAPS.md).
 
@@ -147,7 +147,7 @@ Lantern is an experimental preview. Do not use it as your only emergency communi
 
 - **Encrypted communication:** desktop messages are signed and encrypted; nearby mobile sessions use the native platform's encrypted transport. Optional MeshCore radio mode uses its radio/channel security instead; public and hashtag channels are not private.
 - **Explicit consent:** people accept connections; location sharing and guardian roles require separate choices.
-- **Limited exposure:** location sharing expires, stale positions are removed, and mobile sessions end when the app backgrounds. The location-send ownership fix passed Android/emulator, iOS and 178 Flutter tests: delayed failures from earlier sharing sessions cannot cancel fresh opt-in. Main release publication remains separate; see [verification](mobile/docs/VERIFICATION.md).
+- **Limited exposure:** location sharing expires, stale positions are removed, and mobile sessions end when the app backgrounds. The location-send ownership fix passed Android/emulator, iOS and 178 Flutter tests: delayed failures from earlier sharing sessions cannot cancel fresh opt-in. It published in the [6 December preview](https://github.com/austugal/lantern/releases/tag/mobile-preview-a58833174bc4); see [verification](mobile/docs/VERIFICATION.md).
 - **Reviewable releases:** download from this repository's release pages. The mobile release includes `SHA256SUMS.txt` for file-integrity checking; checksums do not prove a file is harmless.
 - **Verified checks:** 136 Python tests and 168 Flutter tests passed, and Android, iOS and desktop builds completed. These checks cannot guarantee that every device or real-world scenario is safe.
 

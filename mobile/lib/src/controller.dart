@@ -326,13 +326,13 @@ class LanternController extends ChangeNotifier {
   }
 
   Future<void> startNavigation() async {
-    if (navigating || !foreground) {
+    if (_disposed || navigating || !foreground) {
       return;
     }
     final epoch = ++_navigationEpoch;
     try {
       await location.authorize();
-      if (epoch != _navigationEpoch || !foreground) {
+      if (_disposed || epoch != _navigationEpoch || !foreground) {
         return;
       }
       navigating = true;
@@ -359,6 +359,9 @@ class LanternController extends ChangeNotifier {
         onDone: () => unawaited(stopNavigation()),
       );
     } catch (e) {
+      if (_disposed || epoch != _navigationEpoch || !foreground) {
+        return;
+      }
       error = describe(e);
     }
     _notify();

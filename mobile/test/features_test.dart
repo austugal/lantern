@@ -6,6 +6,16 @@ import 'package:lantern/src/navigation.dart';
 import 'package:lantern/src/services.dart';
 import 'fakes.dart';
 
+class _CountingLocation extends FakeLocation {
+  int authorizations = 0;
+
+  @override
+  Future<void> authorize() {
+    authorizations++;
+    return super.authorize();
+  }
+}
+
 void main() {
   late FakeTransport transport;
   late FakeLocation location;
@@ -105,6 +115,89 @@ void main() {
     await operation;
     expect(c.navigating, isFalse);
   });
+  for (final interruption in ['stop', 'restart', 'background']) {
+    test(
+      'late navigation permission failure is ignored after $interruption',
+      () async {
+        final permission = Completer<void>();
+        location.permission = permission;
+        final operation = c.startNavigation();
+        if (interruption == 'background') {
+          c.setForeground(false);
+        } else {
+          await c.stopNavigation();
+        }
+        if (interruption == 'restart') {
+          location.permission = null;
+          await c.startNavigation();
+          location.stream.add(const Fix(38.6, -9.1, 10));
+          expect(c.navigating, isTrue);
+          expect(c.localFix, isNotNull);
+        }
+        await Future<void>.delayed(Duration.zero);
+        final fix = c.localFix;
+        c.error = 'Current session notice';
+        var notifications = 0;
+        c.addListener(() => notifications++);
+        permission.completeError(StateError('Old permission denied'));
+        await operation;
+        expect(c.error, 'Current session notice');
+        expect(notifications, 0);
+        expect(c.navigating, interruption == 'restart');
+        expect(location.stream.hasListener, interruption == 'restart');
+        expect(c.localFix, same(fix));
+        if (interruption == 'restart') {
+          location.stream.add(const Fix(38.7, -9.2, 10));
+          expect(c.localFix?.latitude, 38.7);
+        }
+      },
+    );
+  }
+
+  test('current navigation permission denial remains visible', () async {
+    final permission = Completer<void>();
+    location.permission = permission;
+    final operation = c.startNavigation();
+    permission.completeError(StateError('GPS permission denied'));
+    await operation;
+    expect(c.error, contains('GPS permission denied'));
+    expect(c.navigating, isFalse);
+    expect(location.stream.hasListener, isFalse);
+  });
+
+  test(
+    'disposed navigation cannot authorise GPS or report old failure',
+    () async {
+      final t = FakeTransport();
+      final source = _CountingLocation();
+      final controller = LanternController(t, source, FakeProfile());
+      var disposed = false;
+      try {
+        final permission = Completer<void>();
+        source.permission = permission;
+        final operation = controller.startNavigation();
+        expect(source.authorizations, 1);
+        controller.dispose();
+        disposed = true;
+        permission.completeError(StateError('Disposed permission denied'));
+        await operation;
+        expect(controller.error, isEmpty);
+        expect(source.stream.hasListener, isFalse);
+        source.permission = null;
+        await controller.startNavigation();
+        expect(source.authorizations, 1);
+        expect(controller.navigating, isFalse);
+        expect(source.stream.hasListener, isFalse);
+      } finally {
+        if (!disposed) {
+          controller.dispose();
+        }
+        await t.stream.close();
+        await source.stream.close();
+      }
+    },
+  );
+
   testWidgets('guardian request times out and late acceptance is ignored', (
     tester,
   ) async {

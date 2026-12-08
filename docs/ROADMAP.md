@@ -247,3 +247,12 @@ Guard failed guardian-response submission by the captured connection epoch and p
 ### 5 December 2026: location-send failure ownership
 
 The 4 December guardian-isolation mobile and desktop releases passed publication. The next bounded reliability change guards a failed location-send completion by the sharing epoch and connected peer, so an earlier failure cannot cancel a later explicit sharing session or send it a stop notice. Current-session failure still stops sharing. On 6 December, full PR validation was verified: 178 Flutter tests, Android APK/emulator, both iOS builds and Python CI passed. This completes the bounded location-send ownership source/PR milestone. Main publication and physical tests remain separate. See [development evidence](DEVELOPMENT-2026-12-05.md).
+
+### 7 December 2026: navigation permission lifecycle
+
+The location-send ownership mobile and desktop releases passed publication on 6 December. The next bounded change prevents stale navigation permission failures from overwriting a newer attempt's state and prevents new authorisation after controller disposal. Current permission denial remains visible. No transport or background capability is added. See [development evidence](DEVELOPMENT-2026-12-07.md); native PR validation and physical tests remain separate gates.
+
+
+### 8 December 2026: complete navigation-permission validation
+
+[PR #56](https://github.com/austugal/lantern/pull/56) passed [mobile CI](https://github.com/austugal/lantern/actions/runs/47830858302): 183 Flutter tests, Android APK/emulator, both native lifecycle tests and both iOS builds, plus [Python CI](https://github.com/austugal/lantern/actions/runs/47830858435). This completes the bounded navigation permission ownership source/PR milestone. Main's independently validated README animation and release branding are preserved; runtime/test files remain identical to the validated PR source. Main publication and physical testing remain separate gates. See [completion evidence](DEVELOPMENT-2026-12-07.md).
