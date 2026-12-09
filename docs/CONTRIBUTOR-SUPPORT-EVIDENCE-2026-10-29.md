@@ -277,3 +277,8 @@ Contributors REST returned HTTP 200 at **13:26:03 GMT**, listing only `austugal`
 ## Recheck — 8 December 2026
 
 Contributors REST returned HTTP 200 at **13:09:54 GMT**, listing only `austugal` with 114 contributions. Fetched main `479f955a040b87739b165b039ede775f8eb2a147` has 109 commits under `austugal` and five under `Tiago Fitas`. Public HTML returned a Contributors loading skeleton, so current rendered-sidebar removal is unverified. The last positive stale-Claude observation remains 29 November, more than 24 hours after the 16 October attribution correction. The exact Support draft above is prepared and unsent. No history, visibility or access change was made.
+
+
+## Recheck — 9 December 2026
+
+Contributors REST returned HTTP 200 at **13:54:49 GMT**, listing only `austugal` with 115 contributions. Fetched main `41e28e9721e032af8b8eb4cb48d04b1b8af69b87` has 109 commits under `austugal` and six under `Tiago Fitas`. Public HTML returned a Contributors loading skeleton, so current rendered-sidebar removal is unverified. The last positive stale-Claude observation remains 29 November, more than 24 hours after the 16 October attribution correction. The exact Support draft above is prepared and unsent. No history, visibility or access change was made.

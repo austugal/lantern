@@ -1,5 +1,11 @@
 # Mobile verification record
 
+## 9 December 2026 — navigation permission release published; stream ownership pending
+
+Main `41e28e9721e032af8b8eb4cb48d04b1b8af69b87` passed [mobile](https://github.com/austugal/lantern/actions/runs/48067592396), [desktop](https://github.com/austugal/lantern/actions/runs/48067592522) and [Python](https://github.com/austugal/lantern/actions/runs/48067592300) validation. The [mobile preview](https://github.com/austugal/lantern/releases/tag/mobile-preview-41e28e9721e0) published on 8 December at 13:32:46 UTC; [desktop](https://github.com/austugal/lantern/releases/tag/desktop-preview-41e28e9721e0) at 13:14:16 UTC. Working releases and the pinned physical baseline are preserved.
+
+The next source change isolates navigation stream terminal callbacks across stop/restart/background/disposal. Current-stream closure/error cleanup remains required. Synthetic callback injection does not establish that compliant Dart streams emit after cancellation, or that a native device reproduced this race. Hosted Flutter and Android/iOS validation remain required before merge. See [development evidence](../../docs/DEVELOPMENT-2026-12-09.md).
+
 ## 8 December 2026 — navigation validation complete; current releases preserved
 
 Current main `479f955a040b87739b165b039ede775f8eb2a147` passed [mobile](https://github.com/austugal/lantern/actions/runs/47886671597), [desktop](https://github.com/austugal/lantern/actions/runs/47886671517) and [Python](https://github.com/austugal/lantern/actions/runs/47886671512) validation. Its [mobile release](https://github.com/austugal/lantern/releases/tag/mobile-preview-479f955a040b) published on 7 December at 18:29:55 UTC; the [desktop release](https://github.com/austugal/lantern/releases/tag/desktop-preview-479f955a040b) at 18:13:08 UTC. These working releases and the pinned physical baseline are preserved.

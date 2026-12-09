@@ -256,3 +256,8 @@ The location-send ownership mobile and desktop releases passed publication on 6 
 ### 8 December 2026: complete navigation-permission validation
 
 [PR #56](https://github.com/austugal/lantern/pull/56) passed [mobile CI](https://github.com/austugal/lantern/actions/runs/47830858302): 183 Flutter tests, Android APK/emulator, both native lifecycle tests and both iOS builds, plus [Python CI](https://github.com/austugal/lantern/actions/runs/47830858435). This completes the bounded navigation permission ownership source/PR milestone. Main's independently validated README animation and release branding are preserved; runtime/test files remain identical to the validated PR source. Main publication and physical testing remain separate gates. See [completion evidence](DEVELOPMENT-2026-12-07.md).
+
+
+### 9 December 2026: navigation stream terminal ownership
+
+The navigation-permission fix passed main validation and published on 8 December. The next bounded reliability slice fences navigation stream error/done callbacks by foreground state and navigation epoch, preventing an old terminal callback from stopping a later explicit attempt. Normal current-stream error/closure must still stop navigation and release its GPS subscription. Synthetic stale-callback regression coverage is distinct from physical/platform evidence. No transport or background change is included; full PR validation remains required. See [development evidence](DEVELOPMENT-2026-12-09.md).

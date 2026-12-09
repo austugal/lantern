@@ -1,0 +1,17 @@
+# Navigation stream terminal ownership — 9 December 2026
+
+Inspected main `41e28e9721e032af8b8eb4cb48d04b1b8af69b87`, README, roadmap, work records, open PRs and CI. Fresh PR search was empty; retrieved records contain no competing ownership for this slice. No separate current Finish Flutter Repo record was available. Main mobile, desktop and Python runs all succeeded. Mobile and desktop previews published 8 December; no previous release validation needs repair.
+
+## Scope and ownership
+
+Work on isolated branch `fix/navigation-stream-20261209`. Mobile specialist owns controller and feature tests; coordinator owns documentation/publication; release specialist reviews read-only. Complete the documented navigation source-terminal ownership follow-up: require the active foreground navigation epoch before stream error/done can mutate or stop navigation. Current stream termination still clears the fix and releases the subscription; current errors remain visible. Explicit permission, start/stop and resource limits remain unchanged. No transport, SDK, permission, workflow or desktop change is planned.
+
+Stale callbacks are injected by a controlled test fixture after cancellation to verify defensive ownership. This is not a claim that compliant Dart streams deliver after cancellation. Normal current error/done cases use real stream delivery. No physical-device testing, background execution, Android–iPhone interoperability, production signing or security audit is claimed.
+
+## Validation and release gates
+
+Full hosted Flutter analysis/tests and Android/iOS builds are required before merge. The current working [mobile](https://github.com/austugal/lantern/releases/tag/mobile-preview-41e28e9721e0) and [desktop](https://github.com/austugal/lantern/releases/tag/desktop-preview-41e28e9721e0) releases remain preserved, as does the pinned physical-test baseline. Local standalone Dart protocol checks passed 10,019 assertions; these are not Flutter/native tests. No Flutter bootstrap retry was attempted.
+
+The contributor API returned only austugal (115 contributions) on 9 December at 13:54:49 GMT. Main shortlog contains 109 austugal and six Tiago Fitas commits, the same owner. Public HTML still exposes a loading skeleton, so rendered Claude-entry removal remains unverified. [Exact Support evidence](CONTRIBUTOR-SUPPORT-EVIDENCE-2026-10-29.md) is prepared and unsent.
+
+Local SDK setup/analytics-disable command was blocked by automatic approval review for an unexpected Google Analytics connection. It was not retried. Dart formatting and Flutter execution are delegated to hosted CI; unaffected Python checks run separately.
