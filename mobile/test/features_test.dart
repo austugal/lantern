@@ -47,7 +47,7 @@ class _RetainedTerminalStream extends Stream<Fix> {
 
 class _TerminalLocation extends LocationSource {
   @override
-  final fixes = _RetainedTerminalStream();
+  final _RetainedTerminalStream fixes = _RetainedTerminalStream();
   int authorizations = 0;
 
   @override

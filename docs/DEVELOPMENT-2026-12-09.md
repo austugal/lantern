@@ -15,3 +15,10 @@ Full hosted Flutter analysis/tests and Android/iOS builds are required before me
 The contributor API returned only austugal (115 contributions) on 9 December at 13:54:49 GMT. Main shortlog contains 109 austugal and six Tiago Fitas commits, the same owner. Public HTML still exposes a loading skeleton, so rendered Claude-entry removal remains unverified. [Exact Support evidence](CONTRIBUTOR-SUPPORT-EVIDENCE-2026-10-29.md) is prepared and unsent.
 
 Local SDK setup/analytics-disable command was blocked by automatic approval review for an unexpected Google Analytics connection. It was not retried. Dart formatting and Flutter execution are delegated to hosted CI; unaffected Python checks run separately.
+
+
+Local validation passed: 136 Python tests, Ruff lint/format and strict mypy; whitespace and 137 relative links also passed. Two independent specialist reviews found no blocker. Ten new regression cases cover eight synthetic stale-terminal callbacks and two real current-stream terminal controls.
+
+[Draft PR #58](https://github.com/austugal/lantern/pull/58) contains runtime/test commit `ea6b6b3881a1b8f4632b1c21d22613607b4f8372`. Its published tree `7e24e2490e25917cb81ef67cec8469adbe6abb03` matches the local checked tree. [Mobile CI](https://github.com/austugal/lantern/actions/runs/48318020896) and [Python CI](https://github.com/austugal/lantern/actions/runs/48318020987) are pending. Keep draft until all required validation completes; no merge or new release is claimed.
+
+Initial hosted formatting passed; analysis exposed inherited field inference in the test fixture (`fixes` inferred as `Stream<Fix>`). Explicitly declare the retained test stream subtype, then rerun the full PR gates. No runtime change or weaker assertion was needed.
