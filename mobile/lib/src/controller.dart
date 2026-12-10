@@ -353,10 +353,24 @@ class LanternController extends ChangeNotifier {
           _notify();
         },
         onError: (Object e) {
+          if (_disposed ||
+              !foreground ||
+              !navigating ||
+              epoch != _navigationEpoch) {
+            return;
+          }
           error = describe(e);
           unawaited(stopNavigation());
         },
-        onDone: () => unawaited(stopNavigation()),
+        onDone: () {
+          if (_disposed ||
+              !foreground ||
+              !navigating ||
+              epoch != _navigationEpoch) {
+            return;
+          }
+          unawaited(stopNavigation());
+        },
       );
     } catch (e) {
       if (_disposed || epoch != _navigationEpoch || !foreground) {

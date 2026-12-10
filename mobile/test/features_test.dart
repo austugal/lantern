@@ -16,6 +16,46 @@ class _CountingLocation extends FakeLocation {
   }
 }
 
+// Captures registrations to replay stale terminal callbacks synthetically.
+// A normal Dart subscription suppresses further events after cancellation.
+class _RetainedTerminalStream extends Stream<Fix> {
+  final source = StreamController<Fix>.broadcast(sync: true);
+  final errors = <void Function(Object)>[];
+  final completions = <void Function()>[];
+
+  @override
+  StreamSubscription<Fix> listen(
+    void Function(Fix)? onData, {
+    Function? onError,
+    void Function()? onDone,
+    bool? cancelOnError,
+  }) {
+    errors.add((error) {
+      if (onError != null) {
+        Function.apply(onError, [error]);
+      }
+    });
+    completions.add(() => onDone?.call());
+    return source.stream.listen(
+      onData,
+      onError: onError,
+      onDone: onDone,
+      cancelOnError: cancelOnError,
+    );
+  }
+}
+
+class _TerminalLocation extends LocationSource {
+  @override
+  final _RetainedTerminalStream fixes = _RetainedTerminalStream();
+  int authorizations = 0;
+
+  @override
+  Future<void> authorize() async {
+    authorizations++;
+  }
+}
+
 void main() {
   late FakeTransport transport;
   late FakeLocation location;
@@ -197,6 +237,101 @@ void main() {
       }
     },
   );
+
+  for (final terminal in ['error', 'done']) {
+    for (final interruption in ['stop', 'restart', 'background', 'dispose']) {
+      test(
+        'stale navigation $terminal callback is ignored after $interruption',
+        () async {
+          final t = FakeTransport();
+          final source = _TerminalLocation();
+          final controller = LanternController(t, source, FakeProfile());
+          var disposed = false;
+          try {
+            await controller.startNavigation();
+            source.fixes.source.add(const Fix(38.6, -9.1, 10));
+            if (interruption == 'dispose') {
+              controller.dispose();
+              disposed = true;
+            } else if (interruption == 'background') {
+              controller.setForeground(false);
+            } else {
+              await controller.stopNavigation();
+            }
+            expect(source.fixes.source.hasListener, isFalse);
+            if (interruption == 'restart') {
+              await controller.startNavigation();
+              source.fixes.source.add(const Fix(38.7, -9.2, 10));
+            }
+            await Future<void>.delayed(Duration.zero);
+            final fix = controller.localFix;
+            final fixAt = controller.localFixAt;
+            final navigating = controller.navigating;
+            final authorizations = source.authorizations;
+            controller.error = 'Current session notice';
+            var notifications = 0;
+            if (!disposed) {
+              controller.addListener(() => notifications++);
+            }
+            if (terminal == 'error') {
+              source.fixes.errors.first(StateError('Old GPS stream failed'));
+            } else {
+              source.fixes.completions.first();
+            }
+            await Future<void>.delayed(Duration.zero);
+            expect(controller.error, 'Current session notice');
+            expect(notifications, 0);
+            expect(controller.navigating, navigating);
+            expect(controller.localFix, same(fix));
+            expect(controller.localFixAt, fixAt);
+            expect(source.authorizations, authorizations);
+            expect(source.fixes.source.hasListener, interruption == 'restart');
+            if (interruption == 'restart') {
+              source.fixes.source.add(const Fix(38.8, -9.3, 10));
+              expect(controller.localFix?.latitude, 38.8);
+            }
+          } finally {
+            if (!disposed) {
+              controller.dispose();
+            }
+            await t.stream.close();
+            await source.fixes.source.close();
+          }
+        },
+      );
+    }
+
+    test('current navigation $terminal stops GPS subscription', () async {
+      final t = FakeTransport();
+      final source = _TerminalLocation();
+      final controller = LanternController(t, source, FakeProfile());
+      try {
+        await controller.startNavigation();
+        source.fixes.source.add(const Fix(38.6, -9.1, 10));
+        expect(controller.localFix, isNotNull);
+        if (terminal == 'error') {
+          source.fixes.source.addError(StateError('Current GPS stream failed'));
+        } else {
+          await source.fixes.source.close();
+        }
+        await Future<void>.delayed(Duration.zero);
+        expect(controller.navigating, isFalse);
+        expect(controller.localFix, isNull);
+        expect(controller.localFixAt, isNull);
+        expect(source.fixes.source.hasListener, isFalse);
+        expect(source.authorizations, 1);
+        expect(
+          controller.error,
+          terminal == 'error' ? contains('Current GPS stream failed') : isEmpty,
+        );
+        expect(t.calls.where((call) => call.$1 == 'send'), isEmpty);
+      } finally {
+        controller.dispose();
+        await t.stream.close();
+        await source.fixes.source.close();
+      }
+    });
+  }
 
   testWidgets('guardian request times out and late acceptance is ignored', (
     tester,
