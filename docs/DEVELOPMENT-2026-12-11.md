@@ -23,3 +23,22 @@ Only public dependency artifacts belong in the cache. Credentials, project build
 
 
 Contributor recheck: REST HTTP200 at 13:43:34 GMT on 11 December lists only austugal (116 contributions). Main shortlog contains 109 austugal and seven Tiago Fitas commits, the same owner. The current public HTML shows a Contributors skeleton; rendered Claude-entry removal is unverified. Exact Support evidence is refreshed and remains unsent.
+
+
+## Candidate implementation and static verification
+
+[Draft PR #59](https://github.com/austugal/lantern/pull/59), commit `6d8e959997ed1f651c82c55b9ae6fa893023bd18`, adds 34 workflow lines only: cache and summary steps in each Android lane. Cache paths are `~/.gradle/wrapper/dists`, `~/.gradle/caches/modules-2/files-2.1` and `~/.gradle/caches/modules-2/metadata-*`. Keys include cache schema v1, runner OS/architecture, job, Java17/Flutter3.35.7 and dependency-input hashes; no restore-prefix fallback. Cache runs after pub get so the resolved pubspec lock is included. Only successful jobs save caches.
+
+Independent review found no blocker. Parsed YAML after removing these four added steps is exactly equal to main: original commands, jobs, dependencies, triggers, permissions and release conditions are unchanged. Whitespace and 139 relative links passed. Published tree `4a666ccd6aca0210a4783943a2fc6bb4304d7bc1` matches the local checked tree. No local Dart/Flutter command ran.
+
+Primary references also include https://github.com/actions/cache/blob/v4/action.yml and https://docs.gradle.org/current/userguide/dependency_caching.html#sec:copying_dependency_cache . Gradle advises excluding module-root lock/gc files when copying dependency caches; selected child paths exclude them. Wrapper distribution lock markers may still be included; no claim that every lock file is excluded. PR caches are merge-ref scoped: warm PR evidence cannot establish a warm main cache.
+
+Cold run: https://github.com/austugal/lantern/actions/runs/48795202016 . Evidence remains pending until both lanes finish and save; then a documentation-only push can rerun the identical workflow and application to verify warm restore in the same PR scope.
+
+
+Fresh rendered contributor verification at approximately 13:48 UTC on 11 December confirms Contributors (2): austugal and claude, on the page showing main8862127 and116 commits. This supersedes the earlier raw-HTML limitation: the Claude sidebar entry is still stale, 56 days after correction. The Support evidence now contains both the austugal-only API response and live rendered discrepancy; it remains unsent.
+
+
+Cold attempt1: Flutter checks (193 tests), Python CI, Android APK/JVM checks and both iOS builds passed. Android lane recorded miss for key `gradle-deps-v1-Linux-X64-android-java17-flutter3.35.7-1d8410657b00ddc9651f224698727fa1d9b61d3b9e6082bc6fc752fa6997ddbd` at13:45:58 UTC and successful save at13:51:43 UTC on11 December (job150018402940). Emulator lane was cold; installed-APK smoke passed but lifecycle/WebView test builds encountered Maven Central HTTP429 for Kotlin2.0.21 artifacts. No successful emulator save or warm acceptance is claimed. Retry only failed jobs once on the unchanged commit; no repository/timeout/test changes or quota workaround.
+
+The bounded failed-job retry was accepted. PR #59 remains draft/unmerged while it runs; cold-emulator save and both warm-lane validations are outstanding. No accepted cache-reliability improvement or new release is claimed yet.

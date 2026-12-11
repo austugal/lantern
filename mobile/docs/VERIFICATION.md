@@ -2,7 +2,7 @@
 
 ## 11 December 2026 — CI dependency-cache candidate
 
-Main `8862127a45a5493eada82b296f58aec1bd002a7f` has successful mobile, desktop and Python validation and published previews. The new CI-only candidate adds separate Gradle dependency reuse to APK and emulator jobs. It does not change application behaviour. Cold and warm cache runs must preserve all existing APK smoke, lifecycle, WebView, Flutter, iOS and release gates before merge. See [acceptance evidence](../../docs/DEVELOPMENT-2026-12-11.md). The working releases and pinned hardware-test baseline remain unchanged.
+Main `8862127a45a5493eada82b296f58aec1bd002a7f` has successful mobile, desktop and Python validation and published previews. The new CI-only candidate adds separate Gradle dependency reuse to APK and emulator jobs. It does not change application behaviour. [Draft PR #59](https://github.com/austugal/lantern/pull/59) passed 193 Flutter tests, Python CI, Android APK/JVM checks and both iOS builds. Cold APK cache miss/save is confirmed. The emulator cold run passed all 13 APK smoke scenarios but Maven Central HTTP429 blocked lifecycle/WebView dependency builds, so it did not save its cache. A failed-job-only retry is pending. Cold emulator completion and warm exact-hit runs for both lanes remain mandatory before merge. See [acceptance evidence](../../docs/DEVELOPMENT-2026-12-11.md). The working releases and pinned hardware-test baseline remain unchanged.
 
 ## 9–10 December 2026 — navigation stream ownership validated
 

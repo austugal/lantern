@@ -292,3 +292,8 @@ Contributors REST returned HTTP 200 at **13:19:56 GMT**, listing only `austugal`
 ## Recheck — 11 December 2026
 
 Contributors REST returned HTTP 200 at **13:43:34 GMT**, listing only `austugal` with 116 contributions. Fetched main `8862127a45a5493eada82b296f58aec1bd002a7f` has 109 commits under `austugal` and seven under `Tiago Fitas`. Public HTML returned a Contributors loading skeleton, so current rendered-sidebar removal is unverified. The last positive stale-Claude observation remains 29 November, more than 24 hours after the 16 October attribution correction. The exact Support draft above is prepared and unsent. No history, visibility or access change was made.
+
+
+### Rendered confirmation — 11 December 2026, approximately 13:48 UTC
+
+A read-only specialist opened the live repository page in the cloud browser after the browser-extension path was unavailable. The rendered accessibility tree showed **Contributors (2)** with **@austugal / austugal Tiago Fitas** and **@claude / claude Claude**. The same page showed main `8862127` and 116 commits. The existing session was reused without authentication or account changes. This is a fresh positive stale-sidebar observation, 56 days after the 16 October correction, superseding 29 November as the last confirmed occurrence. REST at 13:43:34 GMT still listed only austugal (116). Support should investigate this API/rendered-sidebar discrepancy using the exact request and history evidence above. No Support request was sent and no released refs were rewritten.
