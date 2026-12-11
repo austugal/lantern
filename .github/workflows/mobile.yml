@@ -48,6 +48,23 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
+      # Only downloaded distributions/artifacts and module metadata are cached.
+      # Keep Gradle user settings, credentials, build outputs and root lock files out.
+      - name: Cache Gradle dependencies
+        id: gradle-dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/wrapper/dists
+            ~/.gradle/caches/modules-2/files-2.1
+            ~/.gradle/caches/modules-2/metadata-*
+          key: gradle-deps-v1-${{ runner.os }}-${{ runner.arch }}-${{ github.job }}-java17-flutter3.35.7-${{ hashFiles('mobile/android/**/*.gradle*', 'mobile/android/gradle.properties', 'mobile/android/gradle/wrapper/gradle-wrapper.properties', 'mobile/android/gradle/*.toml', 'mobile/android/gradle/verification-metadata.xml', 'mobile/android/**/gradle.lockfile', 'mobile/pubspec.yaml', 'mobile/pubspec.lock') }}
+      - name: Record Gradle cache result
+        env:
+          CACHE_HIT: ${{ steps.gradle-dependencies.outputs.cache-hit }}
+          CACHE_LANE: ${{ github.job }}
+        run: |
+          printf 'Gradle dependencies (%s): exact-hit=%s\n' "$CACHE_LANE" "${CACHE_HIT:-false}" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Check bounded Android session inbox
         run: |
           classes="$(mktemp -d)"
@@ -90,6 +107,23 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
+      # Only downloaded distributions/artifacts and module metadata are cached.
+      # Keep Gradle user settings, credentials, build outputs and root lock files out.
+      - name: Cache Gradle dependencies
+        id: gradle-dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/wrapper/dists
+            ~/.gradle/caches/modules-2/files-2.1
+            ~/.gradle/caches/modules-2/metadata-*
+          key: gradle-deps-v1-${{ runner.os }}-${{ runner.arch }}-${{ github.job }}-java17-flutter3.35.7-${{ hashFiles('mobile/android/**/*.gradle*', 'mobile/android/gradle.properties', 'mobile/android/gradle/wrapper/gradle-wrapper.properties', 'mobile/android/gradle/*.toml', 'mobile/android/gradle/verification-metadata.xml', 'mobile/android/**/gradle.lockfile', 'mobile/pubspec.yaml', 'mobile/pubspec.lock') }}
+      - name: Record Gradle cache result
+        env:
+          CACHE_HIT: ${{ steps.gradle-dependencies.outputs.cache-hit }}
+          CACHE_LANE: ${{ github.job }}
+        run: |
+          printf 'Gradle dependencies (%s): exact-hit=%s\n' "$CACHE_LANE" "${CACHE_HIT:-false}" | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/download-artifact@v4
         with:
           name: Lantern-Android-testing-APK

@@ -266,3 +266,8 @@ The navigation-permission fix passed main validation and published on 8 December
 ### 10 December 2026: complete navigation stream validation
 
 [PR #58](https://github.com/austugal/lantern/pull/58) passed [mobile CI](https://github.com/austugal/lantern/actions/runs/48318346755) and [Python CI](https://github.com/austugal/lantern/actions/runs/48318346659): 193 Flutter tests, Android APK, 13 installed-APK scenarios, two lifecycle tests, two native Flutter fixtures, and iOS simulator/unsigned-device builds. This completes the bounded navigation terminal-callback ownership source/PR milestone. Main publication and physical validation remain separate. No transport, consent, background or desktop changes are included. See [completion evidence](DEVELOPMENT-2026-12-09.md).
+
+
+### 11 December 2026: Android CI dependency-cache candidate
+
+Release-readiness slice: separate Gradle dependency-cache lanes for Android APK and emulator jobs, preserving every existing native, Flutter, iOS and release gate. Cold miss/save and warm exact-restore runs are required before merge. This is build reliability work only; it adds no mobile capability or quota workaround. See [acceptance evidence](DEVELOPMENT-2026-12-11.md).

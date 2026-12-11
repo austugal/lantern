@@ -1,5 +1,9 @@
 # Mobile verification record
 
+## 11 December 2026 — CI dependency-cache candidate
+
+Main `8862127a45a5493eada82b296f58aec1bd002a7f` has successful mobile, desktop and Python validation and published previews. The new CI-only candidate adds separate Gradle dependency reuse to APK and emulator jobs. It does not change application behaviour. Cold and warm cache runs must preserve all existing APK smoke, lifecycle, WebView, Flutter, iOS and release gates before merge. See [acceptance evidence](../../docs/DEVELOPMENT-2026-12-11.md). The working releases and pinned hardware-test baseline remain unchanged.
+
 ## 9–10 December 2026 — navigation stream ownership validated
 
 Main `41e28e9721e032af8b8eb4cb48d04b1b8af69b87` passed [mobile](https://github.com/austugal/lantern/actions/runs/48067592396), [desktop](https://github.com/austugal/lantern/actions/runs/48067592522) and [Python](https://github.com/austugal/lantern/actions/runs/48067592300) validation. The [mobile preview](https://github.com/austugal/lantern/releases/tag/mobile-preview-41e28e9721e0) published on 8 December at 13:32:46 UTC; [desktop](https://github.com/austugal/lantern/releases/tag/desktop-preview-41e28e9721e0) at 13:14:16 UTC. Working releases and the pinned physical baseline are preserved.
