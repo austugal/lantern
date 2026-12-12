@@ -271,3 +271,8 @@ The navigation-permission fix passed main validation and published on 8 December
 ### 11 December 2026: Android CI dependency-cache candidate
 
 Release-readiness slice: separate Gradle dependency-cache lanes for Android APK and emulator jobs, preserving every existing native, Flutter, iOS and release gate. Cold miss/save and warm exact-restore runs are required before merge. This is build reliability work only; it adds no mobile capability or quota workaround. See [acceptance evidence](DEVELOPMENT-2026-12-11.md).
+
+
+### 12 December 2026: complete two-lane cache acceptance
+
+[PR #59](https://github.com/austugal/lantern/pull/59) has verified cold miss/save and warm exact restore in both APK and emulator lanes. The [warm run](https://github.com/austugal/lantern/actions/runs/48801860947) passed all existing APK smoke, lifecycle, WebView, Flutter and iOS gates; Python CI passed. Application and workflow are identical across cold/warm runs. Main publication remains separate, and a cold main cache can still require upstream downloads. See [exact acceptance evidence](DEVELOPMENT-2026-12-11.md).

@@ -42,3 +42,23 @@ Fresh rendered contributor verification at approximately 13:48 UTC on 11 Decembe
 Cold attempt1: Flutter checks (193 tests), Python CI, Android APK/JVM checks and both iOS builds passed. Android lane recorded miss for key `gradle-deps-v1-Linux-X64-android-java17-flutter3.35.7-1d8410657b00ddc9651f224698727fa1d9b61d3b9e6082bc6fc752fa6997ddbd` at13:45:58 UTC and successful save at13:51:43 UTC on11 December (job150018402940). Emulator lane was cold; installed-APK smoke passed but lifecycle/WebView test builds encountered Maven Central HTTP429 for Kotlin2.0.21 artifacts. No successful emulator save or warm acceptance is claimed. Retry only failed jobs once on the unchanged commit; no repository/timeout/test changes or quota workaround.
 
 The bounded failed-job retry was accepted. PR #59 remains draft/unmerged while it runs; cold-emulator save and both warm-lane validations are outstanding. No accepted cache-reliability improvement or new release is claimed yet.
+
+
+## Completion review — 12 December 2026
+
+Fetched unchanged main `8862127a45a5493eada82b296f58aec1bd002a7f`, README, roadmap, work records, current runs and open PRs. PR #59 is the only open PR. The existing verification-only commit `15592a32826f789ffc9af481ec79a2a72c899797` records the successful retry and triggered the warm full run; preserve that work. Completion uses isolated branch `docs/cache-validation-20261212`; coordinator owns documentation/publication and specialist reviews read-only. No new candidate or overlapping implementation was started.
+
+### Cold and warm evidence
+
+All times below are UTC on 11 December. Both keys use suffix `java17-flutter3.35.7-1d8410657b00ddc9651f224698727fa1d9b61d3b9e6082bc6fc752fa6997ddbd` and prefix `gradle-deps-v1-Linux-X64-`, with lane `android` or `android-emulator` between them.
+
+| Lane | Cold miss / successful save | Warm exact restore |
+| --- | --- | --- |
+| Android APK | [Cold run attempt1](https://github.com/austugal/lantern/actions/runs/48795202016/attempts/1), job150018402940: miss13:45:58, save13:51:43 | [Warm run](https://github.com/austugal/lantern/actions/runs/48801860947), job150041719272: matching key restored and `exact-hit=true`14:25:03 |
+| Android emulator | [Cold run attempt2](https://github.com/austugal/lantern/actions/runs/48795202016/attempts/2), job150026211821: miss13:59:16, save14:13:21 | [Warm run](https://github.com/austugal/lantern/actions/runs/48801860947), job150045441054: matching key restored and `exact-hit=true`14:30:51 |
+
+Cold completion passed every required gate after the documented failed-job-only retry. Warm run `48801860947` passed Android APK/JVM checks, all 13 installed-APK scenarios, both lifecycle tests (finished 14:40:33), both native WebView fixtures (passed 14:41:03), formatter/analyzer and 193 Flutter tests, plus both iOS simulator/unsigned-device builds. [Warm Python CI](https://github.com/austugal/lantern/actions/runs/48801860951) passed on Python 3.10, 3.12 and 3.13. PR publication was correctly skipped.
+
+The warm tested commit is `15592a32826f789ffc9af481ec79a2a72c899797`. Its workflow/application are byte-identical to cold commit `6d8e959997ed1f651c82c55b9ae6fa893023bd18`; intervening changes are Markdown only. Completion changes Markdown only as well. This closes the cold/warm PR acceptance gate, not a guarantee against upstream HTTP 429s. GitHub PR-cache isolation means main may start cold. Main publication must run its own validation. Existing mobile/desktop releases and the pinned hardware baseline are preserved. No runtime, consent, transport or desktop-source changes were introduced.
+
+Independent completion review found no merge blocker. Local whitespace, 140 relative links and parsed-workflow invariants passed; completion changes documentation only. Contributor REST still lists only austugal (116) at13:12:23 GMT on12 December; Support evidence remains unsent.
