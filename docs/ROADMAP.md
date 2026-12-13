@@ -276,3 +276,8 @@ Release-readiness slice: separate Gradle dependency-cache lanes for Android APK 
 ### 12 December 2026: complete two-lane cache acceptance
 
 [PR #59](https://github.com/austugal/lantern/pull/59) has verified cold miss/save and warm exact restore in both APK and emulator lanes. The [warm run](https://github.com/austugal/lantern/actions/runs/48801860947) passed all existing APK smoke, lifecycle, WebView, Flutter and iOS gates; Python CI passed. Application and workflow are identical across cold/warm runs. Main publication remains separate, and a cold main cache can still require upstream downloads. See [exact acceptance evidence](DEVELOPMENT-2026-12-11.md).
+
+
+### 13 December 2026: location-sharing stream ownership
+
+The cache milestone passed main mobile/desktop publication on 12 December. The next bounded workplace-reliability slice checks ownership before sharing-stream error/closure changes state or stops sharing. The existing 15-minute limit, explicit consent and foreground-only session contract remain. Synthetic stale callback coverage and real current-stream controls are distinct from physical/platform evidence. PR #60 passed 207 Flutter tests, Android APK/emulator/lifecycle/WebView, both iOS builds and Python CI, with one failed-job retry after hosted runner shutdown. This completes the bounded source/PR milestone; main publication and physical validation remain separate. No transport or desktop-source change is included. See [development evidence](DEVELOPMENT-2026-12-13.md).
