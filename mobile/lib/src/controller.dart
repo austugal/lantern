@@ -1398,10 +1398,26 @@ class LanternController extends ChangeNotifier {
           );
         },
         onError: (Object e) {
+          if (_disposed ||
+              !sharing ||
+              epoch != _locationEpoch ||
+              connected?.id != peer ||
+              !foreground) {
+            return;
+          }
           error = describe(e);
           unawaited(stopSharing());
         },
-        onDone: () => unawaited(stopSharing()),
+        onDone: () {
+          if (_disposed ||
+              !sharing ||
+              epoch != _locationEpoch ||
+              connected?.id != peer ||
+              !foreground) {
+            return;
+          }
+          unawaited(stopSharing());
+        },
       );
       _notify();
     } catch (e) {

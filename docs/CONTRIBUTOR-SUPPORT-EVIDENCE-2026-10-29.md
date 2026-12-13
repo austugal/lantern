@@ -302,3 +302,11 @@ A read-only specialist opened the live repository page in the cloud browser afte
 ## Recheck — 12 December 2026
 
 Contributors REST returned HTTP 200 at **13:12:23 GMT**, listing only `austugal` with 116 contributions. Main remains `8862127a45a5493eada82b296f58aec1bd002a7f` before cache-PR completion, with 109 austugal and seven Tiago Fitas commits. The last confirmed rendered stale-Claude entry is 11 December at approximately 13:48 UTC. The API result does not prove rendered removal. Exact Support evidence remains prepared and unsent; released history, visibility and access are unchanged.
+
+
+## Recheck — 13 December 2026
+
+- Main inspected: `20d0087da098cdc3e7305155ea47f79e3a7076f9`, 117 commits. `git shortlog -sn origin/main` lists 109 austugal and eight Tiago Fitas commits, the same owner.
+- At **13:50:13 GMT**, `GET https://api.github.com/repos/austugal/lantern/contributors?anon=1` returned HTTP 200 with exactly one account: `austugal`, **117 contributions**.
+- At approximately **13:50 UTC**, the fully loaded live homepage displayed main `20d0087`, 117 commits and **Contributors (2)**: `@austugal` / `austugal Tiago Fitas` and `@claude` / `claude Claude`. This was a signed-in owner view. The connected Browser tool was unavailable; the live cloud browser supplied the rendered observation. Raw HTML/API alone was not used to infer sidebar removal.
+- The sidebar discrepancy persists 58 days after the 16 October correction. GitHub controls this generated display; the cause remains unconfirmed. The exact Support request and retained-ref disclosures above remain prepared and unsent. No access, visibility, released history, tags or credentials were changed, and no removal is claimed.

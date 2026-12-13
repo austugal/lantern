@@ -333,6 +333,141 @@ void main() {
     });
   }
 
+  for (final terminal in ['error', 'done']) {
+    for (final interruption in [
+      'stop',
+      'restart',
+      'same-peer',
+      'different-peer',
+      'background',
+      'dispose',
+    ]) {
+      test(
+        'stale sharing $terminal callback is ignored after $interruption',
+        () async {
+          final t = FakeTransport();
+          final source = _TerminalLocation();
+          final controller = LanternController(t, source, FakeProfile());
+          var disposed = false;
+          final restarted = [
+            'restart',
+            'same-peer',
+            'different-peer',
+          ].contains(interruption);
+          try {
+            await controller.initialize();
+            await controller.start();
+            t.emit('invitation');
+            await controller.respond(true);
+            t.emit('connected');
+            await controller.startSharing();
+            source.fixes.source.add(const Fix(38.6, -9.1, 10));
+            if (interruption == 'dispose') {
+              controller.dispose();
+              disposed = true;
+            } else if (interruption == 'background') {
+              controller.setForeground(false);
+            } else if (interruption.endsWith('-peer')) {
+              t.emit('disconnected');
+            } else {
+              await controller.stopSharing();
+            }
+            expect(source.fixes.source.hasListener, isFalse);
+            if (interruption.endsWith('-peer')) {
+              final peer = interruption == 'same-peer' ? 'peer' : 'new-peer';
+              t.emit('invitation', id: peer);
+              await controller.respond(true);
+              t.emit('connected', id: peer);
+            }
+            if (restarted) {
+              // A new connection does not restart sharing without this opt-in.
+              expect(controller.sharing, isFalse);
+              await controller.startSharing();
+            }
+            await Future<void>.delayed(Duration.zero);
+            final sharing = controller.sharing;
+            final shareUntil = controller.shareUntil;
+            final peer = controller.connected;
+            final authorizations = source.authorizations;
+            final calls = t.calls.length;
+            controller.error = 'Current session notice';
+            var notifications = 0;
+            if (!disposed) {
+              controller.addListener(() => notifications++);
+            }
+            if (terminal == 'error') {
+              source.fixes.errors.first(StateError('Old GPS stream failed'));
+            } else {
+              source.fixes.completions.first();
+            }
+            await Future<void>.delayed(Duration.zero);
+            expect(controller.error, 'Current session notice');
+            expect(notifications, 0);
+            expect(controller.sharing, sharing);
+            expect(controller.shareUntil, shareUntil);
+            expect(controller.connected, same(peer));
+            expect(source.authorizations, authorizations);
+            expect(source.fixes.source.hasListener, restarted);
+            expect(t.calls.length, calls);
+            if (restarted) {
+              source.fixes.source.add(const Fix(38.8, -9.3, 10));
+              await Future<void>.delayed(Duration.zero);
+              final sent = Packet.decode(t.calls.last.$2!['data'] as String)!;
+              expect(sent.kind, 'location');
+              expect(sent.body['lat'], 38.8);
+              expect(t.calls.last.$2!['id'], controller.connected!.id);
+            }
+          } finally {
+            if (!disposed) {
+              controller.dispose();
+            }
+            await t.stream.close();
+            await source.fixes.source.close();
+          }
+        },
+      );
+    }
+
+    test('current sharing $terminal stops GPS and notifies peer', () async {
+      final t = FakeTransport();
+      final source = _TerminalLocation();
+      final controller = LanternController(t, source, FakeProfile());
+      try {
+        await controller.initialize();
+        await controller.start();
+        t.emit('invitation');
+        await controller.respond(true);
+        t.emit('connected');
+        await controller.startSharing();
+        source.fixes.source.add(const Fix(38.6, -9.1, 10));
+        expect(controller.sharing, isTrue);
+        expect(controller.shareUntil, isNotNull);
+        if (terminal == 'error') {
+          source.fixes.source.addError(StateError('Current GPS stream failed'));
+        } else {
+          await source.fixes.source.close();
+        }
+        await Future<void>.delayed(Duration.zero);
+        expect(controller.sharing, isFalse);
+        expect(controller.shareUntil, isNull);
+        expect(source.fixes.source.hasListener, isFalse);
+        expect(source.authorizations, 1);
+        expect(
+          controller.error,
+          terminal == 'error' ? contains('Current GPS stream failed') : isEmpty,
+        );
+        final sentKinds = t.calls
+            .where((call) => call.$1 == 'send')
+            .map((call) => Packet.decode(call.$2!['data'] as String)!.kind);
+        expect(sentKinds, ['location', 'locationStop']);
+      } finally {
+        controller.dispose();
+        await t.stream.close();
+        await source.fixes.source.close();
+      }
+    });
+  }
+
   testWidgets('guardian request times out and late acceptance is ignored', (
     tester,
   ) async {
