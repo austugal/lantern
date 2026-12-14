@@ -281,3 +281,8 @@ Release-readiness slice: separate Gradle dependency-cache lanes for Android APK 
 ### 13 December 2026: location-sharing stream ownership
 
 The cache milestone passed main mobile/desktop publication on 12 December. The next bounded workplace-reliability slice checks ownership before sharing-stream error/closure changes state or stops sharing. The existing 15-minute limit, explicit consent and foreground-only session contract remain. Synthetic stale callback coverage and real current-stream controls are distinct from physical/platform evidence. PR #60 passed 207 Flutter tests, Android APK/emulator/lifecycle/WebView, both iOS builds and Python CI, with one failed-job retry after hosted runner shutdown. This completes the bounded source/PR milestone; main publication and physical validation remain separate. No transport or desktop-source change is included. See [development evidence](DEVELOPMENT-2026-12-13.md).
+
+
+### 14 December 2026: sharing permission lifecycle
+
+PR #60 passed main publication on 13 December. The next bounded workplace-reliability slice prevents sharing authorization or GPS startup after controller disposal, preserving current permission failure reporting and explicit consent. PR #61 passed 211 Flutter tests, Android APK/emulator/lifecycle/WebView, both iOS builds and Python CI. The bounded source/PR milestone is complete; main publication remains separate. No transport or desktop-source change. See [development evidence](DEVELOPMENT-2026-12-14.md).

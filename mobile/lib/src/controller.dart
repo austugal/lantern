@@ -1344,14 +1344,17 @@ class LanternController extends ChangeNotifier {
   }
 
   Future<void> startSharing() async {
-    if (sharing || connected == null || !foreground) {
+    if (_disposed || sharing || connected == null || !foreground) {
       return;
     }
     final epoch = ++_locationEpoch;
     final peer = connected!.id;
     try {
       await location.authorize();
-      if (epoch != _locationEpoch || !foreground || connected?.id != peer) {
+      if (_disposed ||
+          epoch != _locationEpoch ||
+          !foreground ||
+          connected?.id != peer) {
         return;
       }
       sharing = true;
@@ -1421,10 +1424,14 @@ class LanternController extends ChangeNotifier {
       );
       _notify();
     } catch (e) {
-      if (epoch == _locationEpoch) {
-        error = describe(e);
-        _notify();
+      if (_disposed ||
+          epoch != _locationEpoch ||
+          !foreground ||
+          connected?.id != peer) {
+        return;
       }
+      error = describe(e);
+      _notify();
     }
   }
 
