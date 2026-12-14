@@ -1,5 +1,9 @@
 # Mobile verification record
 
+## 14 December 2026 — sharing permission lifecycle
+
+PR #60 passed main mobile, desktop and Python validation and published [mobile](https://github.com/austugal/lantern/releases/tag/mobile-preview-a419e0893168) and [desktop](https://github.com/austugal/lantern/releases/tag/desktop-preview-a419e0893168) previews on 13 December. The pinned physical-test baseline remains unchanged. The next bounded change prevents a disposed controller requesting sharing permission or starting GPS; hosted validation remains required. See [development evidence](../../docs/DEVELOPMENT-2026-12-14.md).
+
 ## 13 December 2026 — published cache milestone; sharing stream ownership
 
 Main `20d0087da098cdc3e7305155ea47f79e3a7076f9` passed [mobile](https://github.com/austugal/lantern/actions/runs/48978537580), [desktop](https://github.com/austugal/lantern/actions/runs/48978537588) and [Python](https://github.com/austugal/lantern/actions/runs/48978537528) validation. The [mobile preview](https://github.com/austugal/lantern/releases/tag/mobile-preview-20d0087da098) published on 12 December at 13:37:15 UTC; [desktop](https://github.com/austugal/lantern/releases/tag/desktop-preview-20d0087da098) at 13:16:10 UTC. Logs confirm 193 Flutter tests, 13 installed-APK scenarios, two lifecycle tests and two native WebView fixtures; both iOS builds passed. This closes PR #59's main publication gate. The existing releases and pinned physical-test baseline are preserved.

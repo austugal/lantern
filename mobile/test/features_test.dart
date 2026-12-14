@@ -333,6 +333,91 @@ void main() {
     });
   }
 
+  for (final granted in [true, false]) {
+    test(
+      'disposed sharing ignores permission result and new start: $granted',
+      () async {
+        final t = FakeTransport();
+        final source = _CountingLocation();
+        final controller = LanternController(t, source, FakeProfile());
+        var disposed = false;
+        try {
+          await controller.initialize();
+          await controller.start();
+          t.emit('invitation');
+          await controller.respond(true);
+          t.emit('connected');
+          final permission = Completer<void>();
+          source.permission = permission;
+          final operation = controller.startSharing();
+          expect(source.authorizations, 1);
+          expect(source.stream.hasListener, isFalse);
+          controller.dispose();
+          disposed = true;
+          controller.error = 'Existing notice';
+          final calls = t.calls.length;
+          if (granted) {
+            permission.complete();
+          } else {
+            permission.completeError(StateError('Disposed permission denied'));
+          }
+          await operation;
+          expect(controller.error, 'Existing notice');
+          expect(controller.sharing, isFalse);
+          expect(controller.shareUntil, isNull);
+          expect(source.stream.hasListener, isFalse);
+          source.permission = null;
+          await controller.startSharing();
+          expect(source.authorizations, 1);
+          expect(controller.sharing, isFalse);
+          expect(controller.shareUntil, isNull);
+          expect(source.stream.hasListener, isFalse);
+          source.stream.add(const Fix(38.6, -9.1, 10));
+          await Future<void>.delayed(Duration.zero);
+          expect(t.calls.length, calls);
+          expect(controller.error, 'Existing notice');
+        } finally {
+          if (!disposed) {
+            controller.dispose();
+          }
+          await t.stream.close();
+          await source.stream.close();
+        }
+      },
+    );
+
+    test('current sharing permission result: $granted', () async {
+      final permission = Completer<void>();
+      location.permission = permission;
+      final operation = c.startSharing();
+      expect(c.sharing, isFalse);
+      expect(location.stream.hasListener, isFalse);
+      if (granted) {
+        permission.complete();
+      } else {
+        permission.completeError(StateError('GPS permission denied'));
+      }
+      await operation;
+      expect(c.sharing, granted);
+      expect(location.stream.hasListener, granted);
+      if (granted) {
+        expect(c.error, isEmpty);
+        expect(c.shareUntil, isNotNull);
+        location.stream.add(const Fix(38.6, -9.1, 10));
+        await Future<void>.delayed(Duration.zero);
+        final packet = Packet.decode(transport.calls.last.$2!['data'] as String)!;
+        expect(packet.kind, 'location');
+        await c.stopSharing();
+        expect(location.stream.hasListener, isFalse);
+        expect(c.shareUntil, isNull);
+      } else {
+        expect(c.error, contains('GPS permission denied'));
+        expect(c.shareUntil, isNull);
+        expect(transport.calls.where((call) => call.$1 == 'send'), isEmpty);
+      }
+    });
+  }
+
   for (final terminal in ['error', 'done']) {
     for (final interruption in [
       'stop',
