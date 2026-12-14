@@ -2,7 +2,7 @@
 
 ## 14 December 2026 — sharing permission lifecycle
 
-PR #60 passed main mobile, desktop and Python validation and published [mobile](https://github.com/austugal/lantern/releases/tag/mobile-preview-a419e0893168) and [desktop](https://github.com/austugal/lantern/releases/tag/desktop-preview-a419e0893168) previews on 13 December. The pinned physical-test baseline remains unchanged. The next bounded change prevents a disposed controller requesting sharing permission or starting GPS; hosted validation remains required. See [development evidence](../../docs/DEVELOPMENT-2026-12-14.md).
+PR #60 passed main mobile, desktop and Python validation and published [mobile](https://github.com/austugal/lantern/releases/tag/mobile-preview-a419e0893168) and [desktop](https://github.com/austugal/lantern/releases/tag/desktop-preview-a419e0893168) previews on 13 December. The pinned physical-test baseline remains unchanged. The next bounded change prevents a disposed controller requesting sharing permission or starting GPS; [PR #61](https://github.com/austugal/lantern/pull/61) passed formatting, analyzer, 211 Flutter tests, Android APK/emulator/lifecycle/WebView, both iOS builds and Python CI. Main publication remains separate. See [development evidence](../../docs/DEVELOPMENT-2026-12-14.md).
 
 ## 13 December 2026 — published cache milestone; sharing stream ownership
 

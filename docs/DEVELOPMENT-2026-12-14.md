@@ -23,3 +23,10 @@ The concrete bug is new sharing admission after disposal, because connected/fore
 Independent review found no blocker. Main logs confirmed 207 Flutter tests, 13 installed-APK smoke scenarios, two lifecycle tests and two WebView fixtures, with both iOS builds and all desktop/Python gates passing. Live signed-in sidebar at approximately 13:54 UTC still lists austugal and claude; exact Support evidence is refreshed and unsent.
 
 [PR #61](https://github.com/austugal/lantern/pull/61) initially failed the formatter on one added 82-character test line. Formatting is corrected without changing runtime/test semantics; a fresh full CI run is required. No test pass is inferred from this first attempt.
+
+
+## Completed PR acceptance
+
+Validated source `d13294fbc8637979b785e11f27b269030b0ece8b`, tree `b9d84a3f92fab64bdfc12d4a9f91426eec5c1a5e`, matches the checked local tree. [Mobile CI 49302866349](https://github.com/austugal/lantern/actions/runs/49302866349) passed formatter (44 files, zero changed), analyzer, **211 Flutter tests** at 13:58:55 UTC, Android APK/JVM checks and both iOS builds. Emulator job `151703210374` passed all 13 installed-APK scenarios, both lifecycle tests (finished 14:15:06, build successful 14:15:08), and both WebView fixtures at 14:15:48 UTC. iOS waited for a hosted runner before passing simulator and unsigned-device builds. [Python CI 49302866335](https://github.com/austugal/lantern/actions/runs/49302866335) passed on 3.10, 3.12 and 3.13. PR publication correctly stayed skipped.
+
+This completes the bounded sharing permission lifecycle source/PR milestone. Final evidence changes are Markdown only; application and workflow remain identical to validated source. Main publication remains a separate gate; existing previews and pinned hardware baseline are preserved. No new physical-device or background capability is claimed.
