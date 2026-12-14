@@ -310,3 +310,10 @@ Contributors REST returned HTTP 200 at **13:12:23 GMT**, listing only `austugal`
 - At **13:50:13 GMT**, `GET https://api.github.com/repos/austugal/lantern/contributors?anon=1` returned HTTP 200 with exactly one account: `austugal`, **117 contributions**.
 - At approximately **13:50 UTC**, the fully loaded live homepage displayed main `20d0087`, 117 commits and **Contributors (2)**: `@austugal` / `austugal Tiago Fitas` and `@claude` / `claude Claude`. This was a signed-in owner view. The connected Browser tool was unavailable; the live cloud browser supplied the rendered observation. Raw HTML/API alone was not used to infer sidebar removal.
 - The sidebar discrepancy persists 58 days after the 16 October correction. GitHub controls this generated display; the cause remains unconfirmed. The exact Support request and retained-ref disclosures above remain prepared and unsent. No access, visibility, released history, tags or credentials were changed, and no removal is claimed.
+
+
+## Recheck — 14 December 2026
+
+Main `a419e08931683a579a3368d7a5920b684787cc86` has 118 commits: 109 austugal and nine Tiago Fitas, the same owner. REST HTTP 200 at 13:53:40 GMT returned only austugal (118 contributions). The live signed-in homepage at approximately 13:54 UTC (clock immediately afterward 13:54:23) displayed main a419e08, 118 commits and Contributors (2): @austugal / austugal Tiago Fitas and @claude / claude Claude. The connected Browser plugin lacked originating context; the permitted cloud-browser fallback supplied the rendered observation.
+
+The discrepancy persists 59 days after correction. The exact Support request and retained-ref disclosures above remain applicable and unsent. No removal is claimed; no history, credentials, access or visibility changed.

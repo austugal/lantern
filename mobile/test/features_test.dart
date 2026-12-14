@@ -405,7 +405,9 @@ void main() {
         expect(c.shareUntil, isNotNull);
         location.stream.add(const Fix(38.6, -9.1, 10));
         await Future<void>.delayed(Duration.zero);
-        final packet = Packet.decode(transport.calls.last.$2!['data'] as String)!;
+        final packet = Packet.decode(
+          transport.calls.last.$2!['data'] as String,
+        )!;
         expect(packet.kind, 'location');
         await c.stopSharing();
         expect(location.stream.hasListener, isFalse);

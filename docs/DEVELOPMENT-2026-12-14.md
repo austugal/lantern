@@ -19,3 +19,7 @@ Hosted Dart formatter/analyzer/tests and full Android/iOS CI are required before
 REST returned HTTP 200 at 13:53:40 GMT on 14 December with only austugal (118 contributions). Main shortlog lists 109 austugal and nine Tiago Fitas commits, the same owner. Rendered sidebar verification is separate; removal is not inferred from the API. Support evidence remains unsent.
 
 The concrete bug is new sharing admission after disposal, because connected/foreground flags remain populated. Disposal already increments the epoch, invalidating pending permission completion; explicit completion checks preserve this protection. Four regression tests cover delayed grant/denial after disposal, rejection of a subsequent start, and normal current grant/denial with GPS cleanup. Expected full suite: 211 tests; execution remains pending. Whitespace passed.
+
+Independent review found no blocker. Main logs confirmed 207 Flutter tests, 13 installed-APK smoke scenarios, two lifecycle tests and two WebView fixtures, with both iOS builds and all desktop/Python gates passing. Live signed-in sidebar at approximately 13:54 UTC still lists austugal and claude; exact Support evidence is refreshed and unsent.
+
+[PR #61](https://github.com/austugal/lantern/pull/61) initially failed the formatter on one added 82-character test line. Formatting is corrected without changing runtime/test semantics; a fresh full CI run is required. No test pass is inferred from this first attempt.
