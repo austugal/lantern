@@ -19,3 +19,10 @@ Implementation adds four disposed admission guards and eight regressions: six di
 Contributor REST HTTP 200 at 13:15:14 GMT lists only austugal (119). Main shortlog contains 109 austugal and ten Tiago Fitas commits, the same owner. Rendered observation is separate; no sidebar removal is inferred from API data.
 
 Independent review found no blocker. Live rendered sidebar at approximately 13:16 UTC still lists austugal and claude; Support evidence is refreshed and unsent. Initial PR formatter rejected test expression layout before tests ran; expressions were simplified without changing assertions or behavior. Fresh full CI is required.
+
+
+## Completed PR acceptance
+
+[PR #62](https://github.com/austugal/lantern/pull/62), validated source `16b7dafd35294877e9ca59ef2efb2b326dd110d3`, tree `e3ce4bd614a4f648fa6e9e1252a708d87c3b0087`, matches the local checked tree. [Mobile CI 49549208949](https://github.com/austugal/lantern/actions/runs/49549208949) passed formatting (44 files, zero changed), analyzer, **219 Flutter tests** at 13:20:11 UTC, Android APK/JVM checks and both iOS builds (simulator 13:24:06, unsigned device 13:27:00). Emulator job `152563407421` passed all 13 installed-APK scenarios, both lifecycle tests (finished 13:38:27, build successful 13:38:29), and both WebView fixtures at 13:39:16 UTC. [Python CI 49549208946](https://github.com/austugal/lantern/actions/runs/49549208946) passed on 3.10, 3.12 and 3.13. PR publication correctly stayed skipped.
+
+The initial formatter failure was corrected without weakening gates. Independent review found no logic blocker; final changes are Markdown evidence only. This completes the bounded guardian disposal source/PR milestone. Main publication remains separate, and previous releases plus pinned hardware baseline remain preserved. No new physical, background or interoperability capability is claimed.

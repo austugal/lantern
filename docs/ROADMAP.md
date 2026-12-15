@@ -290,4 +290,4 @@ PR #60 passed main publication on 13 December. The next bounded workplace-reliab
 
 ### 15 December 2026: guardian disposal admission
 
-PR #61 passed main publication on 14 December. The next bounded workplace-reliability slice rejects guardian/check-in action admission after disposal, preserving explicit consent, foreground-only operation and bounded timers. Full PR validation remains required. See [development evidence](DEVELOPMENT-2026-12-15.md).
+PR #61 passed main publication on 14 December. The next bounded workplace-reliability slice rejects guardian/check-in action admission after disposal, preserving explicit consent, foreground-only operation and bounded timers. PR #62 passed 219 Flutter tests, Android APK/emulator/lifecycle/WebView, both iOS builds and Python CI. The bounded source/PR milestone is complete; main publication remains separate. See [development evidence](DEVELOPMENT-2026-12-15.md).

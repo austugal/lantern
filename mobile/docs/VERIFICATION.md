@@ -2,7 +2,7 @@
 
 ## 15 December 2026 — guardian disposal admission
 
-PR #61 passed main mobile, desktop and Python validation and published [mobile](https://github.com/austugal/lantern/releases/tag/mobile-preview-3b43678d9dbd) and [desktop](https://github.com/austugal/lantern/releases/tag/desktop-preview-3b43678d9dbd) previews on 14 December. The next bounded change rejects guardian/check-in actions after disposal. Full PR validation remains required. See [development evidence](../../docs/DEVELOPMENT-2026-12-15.md).
+PR #61 passed main mobile, desktop and Python validation and published [mobile](https://github.com/austugal/lantern/releases/tag/mobile-preview-3b43678d9dbd) and [desktop](https://github.com/austugal/lantern/releases/tag/desktop-preview-3b43678d9dbd) previews on 14 December. The next bounded change rejects guardian/check-in actions after disposal. [PR #62](https://github.com/austugal/lantern/pull/62) passed formatting, analyzer, 219 Flutter tests, Android APK/emulator/lifecycle/WebView, both iOS builds and Python CI. Main publication remains separate. See [development evidence](../../docs/DEVELOPMENT-2026-12-15.md).
 
 ## 14 December 2026 — sharing permission lifecycle
 
