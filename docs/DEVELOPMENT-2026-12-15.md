@@ -17,3 +17,5 @@ Hosted formatting, analyzer, Flutter regressions and full Android/iOS/Python CI 
 Implementation adds four disposed admission guards and eight regressions: six disposed guardian actions, with 61 seconds of simulated timer advancement, and two current consent-response controls. Existing current request/alert/check-in tests remain. Shared packet sending is unchanged to avoid altering cleanup semantics. Whitespace passed; expected suite 219, execution pending.
 
 Contributor REST HTTP 200 at 13:15:14 GMT lists only austugal (119). Main shortlog contains 109 austugal and ten Tiago Fitas commits, the same owner. Rendered observation is separate; no sidebar removal is inferred from API data.
+
+Independent review found no blocker. Live rendered sidebar at approximately 13:16 UTC still lists austugal and claude; Support evidence is refreshed and unsent. Initial PR formatter rejected test expression layout before tests ran; expressions were simplified without changing assertions or behavior. Fresh full CI is required.

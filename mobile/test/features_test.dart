@@ -575,19 +575,14 @@ void main() {
         await controller.respond(true);
         t.emit('connected');
         if (action == 'accept' || action == 'decline') {
-          t.emit(
-            'data',
-            data: Packet('guardianRequest', newId(), {}).encode(),
-          );
+          final request = Packet('guardianRequest', newId(), {});
+          t.emit('data', data: request.encode());
           expect(controller.guardianRequested, isTrue);
         } else if (action == 'arm' || action == 'alert') {
           await controller.requestGuardian();
-          t.emit(
-            'data',
-            data: Packet('guardianResponse', newId(), {
-              'accepted': true,
-            }).encode(),
-          );
+          final response = Packet('guardianResponse', newId(), {});
+          response.body['accepted'] = true;
+          t.emit('data', data: response.encode());
           expect(controller.guardianAccepted, isTrue);
         }
         controller.dispose();
@@ -636,9 +631,8 @@ void main() {
       receive('guardianRequest', {});
       await c.respondGuardian(accept);
       expect(c.guardianRequested, isFalse);
-      final packet = Packet.decode(
-        transport.calls.last.$2!['data'] as String,
-      )!;
+      final data = transport.calls.last.$2!['data'] as String;
+      final packet = Packet.decode(data)!;
       expect(packet.kind, 'guardianResponse');
       expect(packet.body['accepted'], accept);
       receive('guardianAlert', {});
