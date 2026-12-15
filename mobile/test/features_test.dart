@@ -555,6 +555,92 @@ void main() {
     });
   }
 
+  for (final action in [
+    'request',
+    'accept',
+    'decline',
+    'arm',
+    'alert',
+    'unaccepted-alert',
+  ]) {
+    testWidgets('disposed guardian action is inert: $action', (tester) async {
+      final t = FakeTransport();
+      final l = FakeLocation();
+      final controller = LanternController(t, l, FakeProfile());
+      var disposed = false;
+      try {
+        await controller.initialize();
+        await controller.start();
+        t.emit('invitation');
+        await controller.respond(true);
+        t.emit('connected');
+        if (action == 'accept' || action == 'decline') {
+          final request = Packet('guardianRequest', newId(), {});
+          t.emit('data', data: request.encode());
+          expect(controller.guardianRequested, isTrue);
+        } else if (action == 'arm' || action == 'alert') {
+          await controller.requestGuardian();
+          final response = Packet('guardianResponse', newId(), {});
+          response.body['accepted'] = true;
+          t.emit('data', data: response.encode());
+          expect(controller.guardianAccepted, isTrue);
+        }
+        controller.dispose();
+        disposed = true;
+        final calls = t.calls.length;
+        final status = controller.guardianStatus;
+        final requested = controller.guardianRequested;
+        final accepted = controller.guardianAccepted;
+        controller.error = 'Existing notice';
+        switch (action) {
+          case 'request':
+            await controller.requestGuardian();
+          case 'accept':
+            await controller.respondGuardian(true);
+          case 'decline':
+            await controller.respondGuardian(false);
+          case 'arm':
+            controller.armCheckIn(const Duration(minutes: 1));
+          default:
+            await controller.sendSos();
+        }
+        expect(controller.checkInUntil, isNull);
+        expect(controller.guardianStatus, status);
+        expect(controller.guardianRequested, requested);
+        expect(controller.guardianAccepted, accepted);
+        expect(controller.error, 'Existing notice');
+        expect(t.calls.length, calls);
+        // Neither the 35-second request timer nor a check-in may be created.
+        await tester.pump(const Duration(seconds: 61));
+        expect(controller.checkInUntil, isNull);
+        expect(controller.guardianStatus, status);
+        expect(t.calls.length, calls);
+        expect(l.stream.hasListener, isFalse);
+      } finally {
+        if (!disposed) {
+          controller.dispose();
+        }
+        await t.stream.close();
+        await l.stream.close();
+      }
+    });
+  }
+
+  for (final accept in [true, false]) {
+    test('current guardian response still submits consent: $accept', () async {
+      receive('guardianRequest', {});
+      await c.respondGuardian(accept);
+      expect(c.guardianRequested, isFalse);
+      final data = transport.calls.last.$2!['data'] as String;
+      final packet = Packet.decode(data)!;
+      expect(packet.kind, 'guardianResponse');
+      expect(packet.body['accepted'], accept);
+      receive('guardianAlert', {});
+      expect(c.incomingAlert.isNotEmpty, accept);
+      expect(c.sharing, isFalse);
+    });
+  }
+
   testWidgets('guardian request times out and late acceptance is ignored', (
     tester,
   ) async {

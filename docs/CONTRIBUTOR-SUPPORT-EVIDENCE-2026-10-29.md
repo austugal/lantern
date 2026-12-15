@@ -317,3 +317,10 @@ Contributors REST returned HTTP 200 at **13:12:23 GMT**, listing only `austugal`
 Main `a419e08931683a579a3368d7a5920b684787cc86` has 118 commits: 109 austugal and nine Tiago Fitas, the same owner. REST HTTP 200 at 13:53:40 GMT returned only austugal (118 contributions). The live signed-in homepage at approximately 13:54 UTC (clock immediately afterward 13:54:23) displayed main a419e08, 118 commits and Contributors (2): @austugal / austugal Tiago Fitas and @claude / claude Claude. The connected Browser plugin lacked originating context; the permitted cloud-browser fallback supplied the rendered observation.
 
 The discrepancy persists 59 days after correction. The exact Support request and retained-ref disclosures above remain applicable and unsent. No removal is claimed; no history, credentials, access or visibility changed.
+
+
+## Recheck — 15 December 2026
+
+Main `3b43678d9dbd763ceaeb69f976f420634e1ec3d7` has 119 commits: 109 austugal and ten Tiago Fitas, the same owner. REST HTTP 200 at 13:15:14 GMT returned only austugal (119 contributions). The live rendered homepage at approximately 13:16 UTC still showed Contributors (2): @austugal / austugal Tiago Fitas and @claude / claude Claude. The connected Browser plugin lacked originating context; permitted cloud-browser fallback provided the observation.
+
+The discrepancy persists 60 days after correction. The exact Support request and retained-ref disclosures above remain applicable and unsent. No removal is claimed; no history, credentials, access or visibility changed.

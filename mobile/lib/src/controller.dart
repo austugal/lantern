@@ -222,7 +222,10 @@ class LanternController extends ChangeNotifier {
   }
 
   Future<void> requestGuardian() async {
-    if (connected == null || _guardianRequestPending || guardianAccepted) {
+    if (_disposed ||
+        connected == null ||
+        _guardianRequestPending ||
+        guardianAccepted) {
       return;
     }
     _guardianRequestPending = true;
@@ -252,7 +255,7 @@ class LanternController extends ChangeNotifier {
   }
 
   Future<void> respondGuardian(bool accept) async {
-    if (!guardianRequested) {
+    if (_disposed || !guardianRequested) {
       return;
     }
     final epoch = _epoch;
@@ -276,7 +279,8 @@ class LanternController extends ChangeNotifier {
   }
 
   void armCheckIn(Duration duration) {
-    if (!guardianAccepted ||
+    if (_disposed ||
+        !guardianAccepted ||
         connected == null ||
         !foreground ||
         duration.inSeconds < 60 ||
@@ -301,6 +305,9 @@ class LanternController extends ChangeNotifier {
   }
 
   Future<void> sendSos() async {
+    if (_disposed) {
+      return;
+    }
     if (!guardianAccepted || connected == null || !foreground) {
       guardianStatus = 'No accepted, connected guardian. Alert not sent.';
       _notify();
