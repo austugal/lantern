@@ -201,7 +201,8 @@ class LanternController extends ChangeNotifier {
   DateTime? shareUntil;
   int? messageLifetimeSeconds;
   bool guardianRequested = false, guardianAccepted = false;
-  bool _guardianRequestPending = false, _servingGuardian = false;
+  Object? _guardianRequest;
+  bool _servingGuardian = false;
   String guardianStatus = '', incomingAlert = '';
   DateTime? checkInUntil;
   Timer? _checkInTimer, _guardianDeadline;
@@ -224,17 +225,23 @@ class LanternController extends ChangeNotifier {
   Future<void> requestGuardian() async {
     if (_disposed ||
         connected == null ||
-        _guardianRequestPending ||
+        _guardianRequest != null ||
         guardianAccepted) {
       return;
     }
-    _guardianRequestPending = true;
+    final request = Object();
+    _guardianRequest = request;
     final epoch = _epoch;
     final peer = connected;
+    bool current() =>
+        !_disposed &&
+        identical(_guardianRequest, request) &&
+        _epoch == epoch &&
+        connected == peer;
     _guardianDeadline?.cancel();
     _guardianDeadline = Timer(const Duration(seconds: 35), () {
-      if (_guardianRequestPending) {
-        _guardianRequestPending = false;
+      if (current()) {
+        _guardianRequest = null;
         guardianStatus = 'Guardian request expired. Try again.';
         _notify();
       }
@@ -242,11 +249,14 @@ class LanternController extends ChangeNotifier {
     guardianStatus = 'Waiting for this peer to accept.';
     try {
       await _sendPacket(Packet('guardianRequest', newId(), {}));
-    } catch (e) {
-      if (_epoch != epoch || connected != peer) {
+      if (!current()) {
         return;
       }
-      _guardianRequestPending = false;
+    } catch (e) {
+      if (!current()) {
+        return;
+      }
+      _guardianRequest = null;
       _guardianDeadline?.cancel();
       guardianStatus = 'Request failed.';
       error = describe(e);
@@ -524,7 +534,7 @@ class LanternController extends ChangeNotifier {
     checkInUntil = null;
     guardianRequested = false;
     guardianAccepted = false;
-    _guardianRequestPending = false;
+    _guardianRequest = null;
     _servingGuardian = false;
     incomingAlert = '';
     guardianStatus = 'Session ended. Check-in cancelled.';
@@ -851,8 +861,8 @@ class LanternController extends ChangeNotifier {
               guardianRequested = true;
             }
           case 'guardianResponse':
-            if (_guardianRequestPending) {
-              _guardianRequestPending = false;
+            if (_guardianRequest != null) {
+              _guardianRequest = null;
               _guardianDeadline?.cancel();
               guardianAccepted = packet.body['accepted'] == true;
               guardianStatus = guardianAccepted
@@ -1508,6 +1518,7 @@ class LanternController extends ChangeNotifier {
     ++_locationEpoch;
     _events.cancel();
     _expiry.cancel();
+    _guardianRequest = null;
     _guardianDeadline?.cancel();
     _checkInTimer?.cancel();
     ++_navigationEpoch;
