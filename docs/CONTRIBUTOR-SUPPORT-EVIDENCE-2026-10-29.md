@@ -324,3 +324,16 @@ The discrepancy persists 59 days after correction. The exact Support request and
 Main `3b43678d9dbd763ceaeb69f976f420634e1ec3d7` has 119 commits: 109 austugal and ten Tiago Fitas, the same owner. REST HTTP 200 at 13:15:14 GMT returned only austugal (119 contributions). The live rendered homepage at approximately 13:16 UTC still showed Contributors (2): @austugal / austugal Tiago Fitas and @claude / claude Claude. The connected Browser plugin lacked originating context; permitted cloud-browser fallback provided the observation.
 
 The discrepancy persists 60 days after correction. The exact Support request and retained-ref disclosures above remain applicable and unsent. No removal is claimed; no history, credentials, access or visibility changed.
+
+
+## Recheck — 18 December 2026
+
+- Main: `f47d3e613422753675196bc083afeb8fc7a9ad02`, confirmed by the authenticated GitHub branch API. Main shortlog is 109 austugal and eleven Tiago Fitas commits, both owner identities with the same email. No Claude or co-author trailer was found on main.
+- `GET https://api.github.com/repos/austugal/lantern/contributors?anon=1` returned HTTP 200 at **13:47:21 GMT**, with only `austugal`, **120 contributions**. GitHub request ID: `76E5:1AF730:AA8EE0:1EA9EA0:6B253966`; ETag: `W/"7f40a26f1277861d012ae987d95387e1bc7bf3307420d1b0198e7afdab867a1a"`.
+- Independently, the loaded homepage in a signed-in owner browser around **13:46 UTC** still displayed `austugal / Tiago Fitas` and `claude / Claude` under Contributors. The connected Browser plugin was unavailable; read-only cloud-browser inspection resolved the initial loading skeleton.
+- **63 days** have passed since 16 October. The sidebar has not refreshed to the corrected-main/API view. The exact Support request above remains prepared and unsent. Old retained branch/tag/immutable PR-ref evidence is disclosed above; their current influence on the sidebar is unconfirmed. Released history, credentials, access and visibility were not changed. No claim is made that Claude is removed from all retained history.
+
+
+## Recheck — 20 December 2026
+
+Main remains `f47d3e613422753675196bc083afeb8fc7a9ad02`, confirmed by GitHub API. The Contributors REST endpoint returned HTTP 200 at **13:12:18 GMT**, only `austugal` with **120 contributions**; request ID `F4A2:B31C6:22C5205:24F299E:6B27D431`. A refreshed, fully loaded signed-in owner homepage around **13:14 UTC** independently showed **Contributors (2)**: `austugalTiago Fitas` and `claudeClaude`. This remains unresolved **65 days** after the 16 October correction. The exact Support request above remains prepared and unsent; retained legacy refs are disclosed and their influence is unconfirmed. No history, access or visibility change was made; no removal is claimed.

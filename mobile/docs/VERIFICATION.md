@@ -1,5 +1,11 @@
 # Mobile verification record
 
+## 18 December 2026 — guardian request completion ownership
+
+Main `f47d3e613422753675196bc083afeb8fc7a9ad02` passed [mobile](https://github.com/austugal/lantern/actions/runs/49553567156), [desktop](https://github.com/austugal/lantern/actions/runs/49553567281) and [Python](https://github.com/austugal/lantern/actions/runs/49553567145) validation. The [mobile preview](https://github.com/austugal/lantern/releases/tag/mobile-preview-f47d3e613422) published 15 December at 14:01:22 UTC, and [desktop](https://github.com/austugal/lantern/releases/tag/desktop-preview-f47d3e613422) at 13:42:36 UTC. Logs confirm 219 Flutter tests, 13 installed-APK scenarios, two lifecycle tests and two WebView fixtures. Both iOS simulator and unsigned-device builds passed. This closes PR #62's main publication gate. The pinned physical-test baseline remains unchanged.
+
+The next bounded change associates a pending guardian request with an identity token so a delayed native send failure cannot cancel a later request or overwrite a received response. Tests use held Futures and simulated timer advancement; no physical/native radio race is claimed. Guardian wire responses still have no request ID; late peer-response correlation remains outside this fix. [PR #63](https://github.com/austugal/lantern/pull/63) passed 227 Flutter tests and all Android/iOS/Python gates, verified on 20 December. Main publication remains separate. See [development evidence](../../docs/DEVELOPMENT-2026-12-18.md).
+
 ## 15 December 2026 — guardian disposal admission
 
 PR #61 passed main mobile, desktop and Python validation and published [mobile](https://github.com/austugal/lantern/releases/tag/mobile-preview-3b43678d9dbd) and [desktop](https://github.com/austugal/lantern/releases/tag/desktop-preview-3b43678d9dbd) previews on 14 December. The next bounded change rejects guardian/check-in actions after disposal. [PR #62](https://github.com/austugal/lantern/pull/62) passed formatting, analyzer, 219 Flutter tests, Android APK/emulator/lifecycle/WebView, both iOS builds and Python CI. Main publication remains separate. See [development evidence](../../docs/DEVELOPMENT-2026-12-15.md).
