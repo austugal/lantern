@@ -296,3 +296,13 @@ PR #61 passed main publication on 14 December. The next bounded workplace-reliab
 ### 18 December 2026: guardian request completion ownership
 
 PR #62 passed main mobile, desktop and Python validation and published previews on 15 December. This next bounded workplace-reliability slice prevents a late native guardian-request failure from cancelling a newer request or overwriting an accepted/declined response. Keep explicit peer consent, the existing 35-second request deadline and foreground-only operation. No wire protocol or transport changes are included; late peer responses are not newly correlated to request IDs. Verified on 20 December: PR #63 passed 227 Flutter tests, Android APK/emulator/lifecycle/WebView, both iOS builds and Python CI. This completes the bounded source/PR milestone; main publication remains separate. See [development evidence](DEVELOPMENT-2026-12-18.md).
+
+
+### 21 December 2026: work-request cancellation design
+
+Completed the [proposed cancellation contract](WORK-REQUEST-CANCELLATION-CONTRACT.md), a bounded design slice of workplace reliability. It defines explicit cancellation intent, separate human response, uncertain delivery, conflicting status handling, compatibility gates and acceptance tests. It adds no executable feature; protocol/controller/UI implementation and device validation remain required. PR #63 passed main validation and published mobile/desktop previews on 20 December. See [development evidence](DEVELOPMENT-2026-12-21.md).
+
+
+### 22 December 2026: cancellation design validation complete
+
+[PR #64](https://github.com/austugal/lantern/pull/64) passed mobile and Python CI: 227 Flutter tests, 13 installed-APK smoke scenarios, two lifecycle tests, two WebView fixtures and both iOS builds. Independent review found no design merge blocker. This completes the bounded design/PR validation slice; withdrawal is still unimplemented. Capability negotiation design/review must precede protocol/controller/UI implementation and its acceptance matrix. Main publication remains separate. See [exact evidence](DEVELOPMENT-2026-12-21.md#22-december--pr-validation-closeout).

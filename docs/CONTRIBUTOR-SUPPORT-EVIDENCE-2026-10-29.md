@@ -337,3 +337,15 @@ The discrepancy persists 60 days after correction. The exact Support request and
 ## Recheck — 20 December 2026
 
 Main remains `f47d3e613422753675196bc083afeb8fc7a9ad02`, confirmed by GitHub API. The Contributors REST endpoint returned HTTP 200 at **13:12:18 GMT**, only `austugal` with **120 contributions**; request ID `F4A2:B31C6:22C5205:24F299E:6B27D431`. A refreshed, fully loaded signed-in owner homepage around **13:14 UTC** independently showed **Contributors (2)**: `austugalTiago Fitas` and `claudeClaude`. This remains unresolved **65 days** after the 16 October correction. The exact Support request above remains prepared and unsent; retained legacy refs are disclosed and their influence is unconfirmed. No history, access or visibility change was made; no removal is claimed.
+
+
+## Recheck — 21 December 2026
+
+Main is `f3f1f95a2fd835fca67fafb90d89cf40be2cb07e`. Contributors REST returned HTTP 200 at **13:45:49 GMT**, only austugal (**121**), request ID `3DF5:23687C:1054586:2F28105:6B292D8C`. The prior browser tab is unavailable; latest independently rendered observation remains **20 December**, showing austugal and claude. API data alone does not establish sidebar removal. The exact Support request remains prepared and unsent, with legacy refs disclosed. No history or access changes were made.
+
+
+## Recheck — 22 December 2026
+
+Before merging PR #64, main remains `f3f1f95a2fd835fca67fafb90d89cf40be2cb07e`. `GET https://api.github.com/repos/austugal/lantern/contributors?anon=1` returned HTTP 200 at **13:23:52 GMT**, only `austugal` with **121 contributions**. Request ID: `C045:40994:C3AF1D:CE26D7:6B2A79E7`; ETag: `W/"0854949a74f25921b4fbea974f074a69eb8ef5311cc9b1a0e4c226dcced1dce5"`.
+
+A fresh, loaded live homepage on 22 December independently displayed **Contributors (2)** with links `austugalTiago Fitas` and `claudeClaude`. This is a rendered cloud-browser observation, not an inference from the API. The discrepancy remains **67 days** after the 16 October correction. GitHub has not refreshed the sidebar to match the corrected-main/API attribution. The cause remains unconfirmed; retained legacy refs and their potentially relevant history are disclosed above. The exact Support request above remains prepared and unsent. No released history, credentials, access or visibility were changed; no removal is claimed.

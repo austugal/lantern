@@ -1,5 +1,15 @@
 # Mobile verification record
 
+## 22 December 2026 — withdrawal design PR validated
+
+[PR #64](https://github.com/austugal/lantern/pull/64) passed [mobile CI](https://github.com/austugal/lantern/actions/runs/50814652098) and [Python CI](https://github.com/austugal/lantern/actions/runs/50814651661) at `34409e797bf3b0a9b999cd9774beae2ee7d92b9b`: 227 Flutter tests, Android APK, 13 installed-APK smoke scenarios, two lifecycle tests, two WebView fixtures and iOS simulator/unsigned-device builds. Final evidence updates change Markdown only. Independent review found no blocker to the design. These are checks of the unchanged application, not executed withdrawal acceptance tests. Capability negotiation and implementation remain required. Main publication is a separate gate; existing releases and the pinned hardware baseline remain preserved. See [closeout evidence](../../docs/DEVELOPMENT-2026-12-21.md#22-december--pr-validation-closeout).
+
+## 21 December 2026 — guardian fix released; cancellation design only
+
+Main `f3f1f95a2fd835fca67fafb90d89cf40be2cb07e` passed [mobile](https://github.com/austugal/lantern/actions/runs/50629837578), [desktop](https://github.com/austugal/lantern/actions/runs/50629837593) and [Python](https://github.com/austugal/lantern/actions/runs/50629837596) validation. Mobile and desktop previews published on 20 December. Logs confirm 227 Flutter tests, 13 installed-APK smoke scenarios, two lifecycle tests, two WebView fixtures and both iOS builds. This closes PR #63 main publication. The pinned physical-test baseline remains unchanged.
+
+The [cancellation contract](../../docs/WORK-REQUEST-CANCELLATION-CONTRACT.md) is a reviewed design, not an implemented or tested mobile feature. Existing application and native sources are unchanged. Its acceptance matrix describes future tests, not passes. See [development evidence](../../docs/DEVELOPMENT-2026-12-21.md).
+
 ## 18 December 2026 — guardian request completion ownership
 
 Main `f47d3e613422753675196bc083afeb8fc7a9ad02` passed [mobile](https://github.com/austugal/lantern/actions/runs/49553567156), [desktop](https://github.com/austugal/lantern/actions/runs/49553567281) and [Python](https://github.com/austugal/lantern/actions/runs/49553567145) validation. The [mobile preview](https://github.com/austugal/lantern/releases/tag/mobile-preview-f47d3e613422) published 15 December at 14:01:22 UTC, and [desktop](https://github.com/austugal/lantern/releases/tag/desktop-preview-f47d3e613422) at 13:42:36 UTC. Logs confirm 219 Flutter tests, 13 installed-APK scenarios, two lifecycle tests and two WebView fixtures. Both iOS simulator and unsigned-device builds passed. This closes PR #62's main publication gate. The pinned physical-test baseline remains unchanged.
