@@ -301,3 +301,8 @@ PR #62 passed main mobile, desktop and Python validation and published previews 
 ### 21 December 2026: work-request cancellation design
 
 Completed the [proposed cancellation contract](WORK-REQUEST-CANCELLATION-CONTRACT.md), a bounded design slice of workplace reliability. It defines explicit cancellation intent, separate human response, uncertain delivery, conflicting status handling, compatibility gates and acceptance tests. It adds no executable feature; protocol/controller/UI implementation and device validation remain required. PR #63 passed main validation and published mobile/desktop previews on 20 December. See [development evidence](DEVELOPMENT-2026-12-21.md).
+
+
+### 22 December 2026: cancellation design validation complete
+
+[PR #64](https://github.com/austugal/lantern/pull/64) passed mobile and Python CI: 227 Flutter tests, 13 installed-APK smoke scenarios, two lifecycle tests, two WebView fixtures and both iOS builds. Independent review found no design merge blocker. This completes the bounded design/PR validation slice; withdrawal is still unimplemented. Capability negotiation design/review must precede protocol/controller/UI implementation and its acceptance matrix. Main publication remains separate. See [exact evidence](DEVELOPMENT-2026-12-21.md#22-december--pr-validation-closeout).
