@@ -349,3 +349,10 @@ Main is `f3f1f95a2fd835fca67fafb90d89cf40be2cb07e`. Contributors REST returned H
 Before merging PR #64, main remains `f3f1f95a2fd835fca67fafb90d89cf40be2cb07e`. `GET https://api.github.com/repos/austugal/lantern/contributors?anon=1` returned HTTP 200 at **13:23:52 GMT**, only `austugal` with **121 contributions**. Request ID: `C045:40994:C3AF1D:CE26D7:6B2A79E7`; ETag: `W/"0854949a74f25921b4fbea974f074a69eb8ef5311cc9b1a0e4c226dcced1dce5"`.
 
 A fresh, loaded live homepage on 22 December independently displayed **Contributors (2)** with links `austugalTiago Fitas` and `claudeClaude`. This is a rendered cloud-browser observation, not an inference from the API. The discrepancy remains **67 days** after the 16 October correction. GitHub has not refreshed the sidebar to match the corrected-main/API attribution. The cause remains unconfirmed; retained legacy refs and their potentially relevant history are disclosed above. The exact Support request above remains prepared and unsent. No released history, credentials, access or visibility were changed; no removal is claimed.
+
+
+## Recheck — 23 December 2026
+
+Main `7a54b31171648c6f3d6bf00007645a7bc357e72c` is the published PR #64 merge. `GET https://api.github.com/repos/austugal/lantern/contributors?anon=1` returned HTTP 200 at **13:06:57 GMT**, only `austugal` with **122 contributions**; request ID `B4EB:1DD65E:240739E:25EEC73:6B2BC770`. The refreshed, fully loaded live homepage independently displayed **Contributors (2)**: `austugalTiago Fitas` and `claudeClaude`.
+
+The discrepancy persists **68 days** after the 16 October correction. The sidebar has not refreshed to the corrected-main/API attribution. The exact Support request above remains prepared and unsent, with retained legacy refs disclosed and their influence unconfirmed. No released history, credentials, access or visibility changed; no removal is claimed.
