@@ -1,5 +1,9 @@
 # Mobile verification record
 
+## 26 December 2026 — PR #65 iOS validation pending
+
+[PR #65](https://github.com/austugal/lantern/pull/65) passed Android APK, 13 installed-APK smoke scenarios, two lifecycle tests, both WebView fixtures, 227 Flutter tests and Python CI. The iOS job was cancelled without a retrievable log; [its targeted retry](https://github.com/austugal/lantern/actions/runs/51340254412/attempts/2) is pending on unchanged source. The PR remains draft and unmerged. Existing validated 22 December mobile/desktop releases and the pinned physical-test baseline are preserved. This is design documentation only; negotiation and withdrawal remain unimplemented. See [recovery evidence](../../docs/DEVELOPMENT-2026-12-23.md#26-december--validation-recovery).
+
 ## 23 December 2026 — PR #64 main release verified
 
 Main `7a54b31171648c6f3d6bf00007645a7bc357e72c` passed [mobile](https://github.com/austugal/lantern/actions/runs/51069319368), [desktop](https://github.com/austugal/lantern/actions/runs/51069319632) and [Python](https://github.com/austugal/lantern/actions/runs/51069319576) validation. Logs confirm 227 Flutter tests, 13 installed-APK smoke scenarios, two lifecycle tests, two WebView fixtures and both iOS builds. Mobile and desktop previews published on 22 December. This closes PR #64 main publication; existing releases and the pinned hardware baseline remain preserved.
