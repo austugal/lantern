@@ -306,3 +306,13 @@ Completed the [proposed cancellation contract](WORK-REQUEST-CANCELLATION-CONTRAC
 ### 22 December 2026: cancellation design validation complete
 
 [PR #64](https://github.com/austugal/lantern/pull/64) passed mobile and Python CI: 227 Flutter tests, 13 installed-APK smoke scenarios, two lifecycle tests, two WebView fixtures and both iOS builds. Independent review found no design merge blocker. This completes the bounded design/PR validation slice; withdrawal is still unimplemented. Capability negotiation design/review must precede protocol/controller/UI implementation and its acceptance matrix. Main publication remains separate. See [exact evidence](DEVELOPMENT-2026-12-21.md#22-december--pr-validation-closeout).
+
+
+### 23 December 2026: withdrawal capability-exchange design
+
+PR #64 passed main mobile, desktop and Python validation and published previews on 22 December. The next bounded workplace-reliability slice specifies the [capability-exchange proposal](WORK-REQUEST-CAPABILITY-CONTRACT.md): exact schema, connection ownership, deadlines, resource admission and older-peer fallback. This is design only; no withdrawal or negotiation behavior is shipped. Parser, shared send-budget, controller and UI implementation and acceptance tests remain separate gates; existing native filters remain in place. See [development evidence](DEVELOPMENT-2026-12-23.md).
+
+
+### 26 December 2026: capability design validation recovery
+
+PR #65 remains the active bounded milestone. Android APK/smoke/lifecycle/WebView, 227 Flutter tests and Python CI passed; the cancelled iOS job is being retried alone on unchanged source. Keep the PR draft until both iOS builds pass. No runtime work or transport changes are included. See [recovery evidence](DEVELOPMENT-2026-12-23.md#26-december--validation-recovery).
