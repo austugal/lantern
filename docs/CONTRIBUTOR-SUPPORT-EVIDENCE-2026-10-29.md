@@ -363,3 +363,10 @@ The discrepancy persists **68 days** after the 16 October correction. The sideba
 Main remains `7a54b31171648c6f3d6bf00007645a7bc357e72c`. `GET https://api.github.com/repos/austugal/lantern/contributors?anon=1` returned HTTP 200 at **13:38:00 GMT**, only `austugal` with **122 contributions**; request ID `48A8:1562A7:1C1F4D9:1DFFB8C:6B2FC338`. A fresh, loaded public homepage independently displayed **Contributors (2)**: `austugalTiago Fitas` and `claudeClaude`. This was a signed-out view.
 
 The discrepancy persists **71 days** after the 16 October correction. The exact Support request above remains prepared and unsent, including retained legacy-ref disclosures. Their influence remains unconfirmed. No history, credentials, access or visibility change was made; no removal is claimed.
+
+
+## Recheck — 27 December 2026
+
+Main remains `7a54b31171648c6f3d6bf00007645a7bc357e72c`. `GET https://api.github.com/repos/austugal/lantern/contributors?anon=1` returned HTTP 200 at **13:12:31 GMT**, only `austugal` with **122 contributions**; request ID `BFED:266870:523A66:83D33C:6B310EAC`, ETag `W/"90ad4dfc46d4e40070c1ac5b7b6e6df44d9ffad0d31b798d6894e8cf26603f0f"`. After reload and completion of its contributor list, the signed-out public homepage independently displayed **Contributors (2)**: `austugalTiago Fitas` and `claudeClaude`.
+
+The discrepancy persists **72 days** after the 16 October correction. The sidebar has not refreshed to match corrected-main/API attribution. The exact Support request above remains prepared and unsent, with retained legacy refs disclosed and their influence unconfirmed. No history, credentials, access or visibility change was made; no removal is claimed.

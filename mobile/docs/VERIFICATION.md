@@ -1,5 +1,9 @@
 # Mobile verification record
 
+## 27 December 2026 — iOS hosted runner unavailable
+
+PR #65 remains draft and unmerged. Its second iOS attempt was cancelled before executing any step; GitHub check annotations confirm that a hosted runner never acquired the job and report macOS arm64 capacity constraints. One targeted retry is queued as [attempt 3](https://github.com/austugal/lantern/actions/runs/51340254412/attempts/3), job `161142423579`, on unchanged original PR source. Prior Android APK/smoke/lifecycle/WebView, 227 Flutter tests and Python results remain successful; no new execution of those checks is claimed. Both iOS builds remain required. Runner configuration and release gates are unchanged, and the validated 22 December releases and pinned hardware baseline remain preserved. See [exact allocation evidence](../../docs/DEVELOPMENT-2026-12-23.md#27-december--hosted-ios-runner-allocation-failure).
+
 ## 26 December 2026 — PR #65 iOS validation pending
 
 [PR #65](https://github.com/austugal/lantern/pull/65) passed Android APK, 13 installed-APK smoke scenarios, two lifecycle tests, both WebView fixtures, 227 Flutter tests and Python CI. The iOS job was cancelled without a retrievable log; [its targeted retry](https://github.com/austugal/lantern/actions/runs/51340254412/attempts/2) is pending on unchanged source. The PR remains draft and unmerged. Existing validated 22 December mobile/desktop releases and the pinned physical-test baseline are preserved. This is design documentation only; negotiation and withdrawal remain unimplemented. See [recovery evidence](../../docs/DEVELOPMENT-2026-12-23.md#26-december--validation-recovery).

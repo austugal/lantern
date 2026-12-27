@@ -316,3 +316,8 @@ PR #64 passed main mobile, desktop and Python validation and published previews 
 ### 26 December 2026: capability design validation recovery
 
 PR #65 remains the active bounded milestone. Android APK/smoke/lifecycle/WebView, 227 Flutter tests and Python CI passed; the cancelled iOS job is being retried alone on unchanged source. Keep the PR draft until both iOS builds pass. No runtime work or transport changes are included. See [recovery evidence](DEVELOPMENT-2026-12-23.md#26-december--validation-recovery).
+
+
+### 27 December 2026: capability design blocked on hosted iOS runner
+
+PR #65 remains the active milestone. GitHub annotations identify hosted-runner allocation failure before any iOS build step in attempt 2. One targeted retry is queued as attempt 3 on unchanged source. Keep all existing gates and the PR draft until both iOS builds pass; no competing runtime milestone is started. See [allocation evidence](DEVELOPMENT-2026-12-23.md#27-december--hosted-ios-runner-allocation-failure).

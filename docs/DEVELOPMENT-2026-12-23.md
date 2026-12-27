@@ -39,3 +39,21 @@ At PR source `4b13291ea8068a3da854bcbe1c24600643b62fe1`, [Python CI](https://git
 On 26 December, requested a retry of that iOS job only on the unchanged source. [Attempt 2](https://github.com/austugal/lantern/actions/runs/51340254412/attempts/2) is pending; replacement iOS job `160636810709` was queued at inspection. Successful Android/Flutter jobs are retained. The PR stays draft and unmerged until iOS simulator and unsigned-device builds pass. Existing validated 22 December releases and the pinned hardware baseline are preserved.
 
 A fresh independent read-only review found no material design merge blocker once iOS validation passes. The shared-send accounting implementation remains future work; no runtime or physical test is claimed. Final documentation changes record evidence only.
+
+## 27 December — hosted iOS runner allocation failure
+
+Main remains `7a54b31171648c6f3d6bf00007645a7bc357e72c`; PR #65 remains the only open Lantern PR. No overlapping Lantern work was found in the active-work context. The 11 December cache milestone is already complete and is not reopened.
+
+[Attempt 2 iOS job 160636810709](https://github.com/austugal/lantern/actions/runs/51340254412/job/160636810709) was cancelled on 26 December, from 13:37:57 to 13:52:58 UTC, before any steps ran. The job REST response has `steps: []`, `runner_id: 0`, an empty runner name and label `macos-15`; job logs still return 404 BlobNotFound. The [check annotations](https://api.github.com/repos/austugal/lantern/check-runs/160636810709/annotations), retrieved on 27 December, report:
+
+> The job was not acquired by Runner of type hosted even after multiple attempts
+
+A second annotation reports macOS arm64 runner capacity constraints and longer queues. This establishes an allocation failure before build execution, not an observed app build failure. It does not establish a service-wide outage.
+
+Requested one targeted retry on 27 December. [Attempt 3](https://github.com/austugal/lantern/actions/runs/51340254412/attempts/3), replacement iOS job `161142423579`, is queued at inspection. It runs the original PR source `4b13291ea8068a3da854bcbe1c24600643b62fe1`; the 26 December and current updates change documentation only. Successful Android/Flutter jobs are retained, not new executions. Keep the PR draft and unmerged until both simulator and unsigned-device builds pass.
+
+A CI specialist independently reviewed the workflow and allocation evidence and recommended retaining `macos-15`, Flutter 3.35.7 and all existing checks and publication dependencies. No runner, architecture, toolchain, runtime, native adapter or transport changes are justified by this failure. Existing mobile/desktop releases and pinned hardware baseline remain preserved. No new runtime tests, device testing, signing or background behavior are claimed.
+
+The refreshed signed-out contributor sidebar still displays austugal and Claude; the REST response still lists only austugal (122). Exact Support evidence is updated and remains unsent.
+
+Local evidence checks passed: all seven PR files remain Markdown only, whitespace checks passed and all 174 relative file links resolve. No executable, native, dependency or workflow files differ from the verified main snapshot.
