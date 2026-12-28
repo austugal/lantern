@@ -62,7 +62,7 @@ Use a new valid 32-lowercase-hex packet ID per logical notice/acknowledgement. N
 
 **Implementation gate:** ship neither action until a separately reviewed, bounded, per-connection capability exchange explicitly confirms both peers support the same withdrawal contract revision. Absence, timeout, malformed data or version mismatch disables the feature and explains “Withdrawal unavailable with this peer; contact them directly.” Do not infer support from a display name, operating system, ordinary receipt or locally installed version. Do not send speculative withdrawal packets to an old peer. Existing messaging must keep working when capability negotiation fails.
 
-The capability exchange's exact schema, connection binding and timeout are intentionally not specified here; they require their own protocol review before implementation. This is a declared blocker to shipment, not permission to insert an unbounded or unauthenticated shortcut. An older app's strict decoder must be tested unchanged alongside an upgraded peer.
+The capability exchange's exact schema, connection binding and timeout are proposed in the [23 December companion contract](WORK-REQUEST-CAPABILITY-CONTRACT.md); both contracts require review together before implementation. This is a declared blocker to shipment, not permission to insert an unbounded or unauthenticated shortcut. An older app's strict decoder must be tested unchanged alongside an upgraded peer.
 
 ## Delivery, duplicate and resource invariants
 
