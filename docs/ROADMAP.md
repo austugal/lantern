@@ -321,3 +321,8 @@ PR #65 remains the active bounded milestone. Android APK/smoke/lifecycle/WebView
 ### 27 December 2026: capability design blocked on hosted iOS runner
 
 PR #65 remains the active milestone. GitHub annotations identify hosted-runner allocation failure before any iOS build step in attempt 2. One targeted retry is queued as attempt 3 on unchanged source. Keep all existing gates and the PR draft until both iOS builds pass; no competing runtime milestone is started. See [allocation evidence](DEVELOPMENT-2026-12-23.md#27-december--hosted-ios-runner-allocation-failure).
+
+
+### 28 December 2026: capability design PR validation complete
+
+[PR #65](https://github.com/austugal/lantern/pull/65) passed all mobile and Python gates after the unchanged targeted iOS retry. Independent review found no design blocker. This completes the bounded capability-design/PR-validation slice; negotiation and withdrawal remain unimplemented. Main publication is separate. Next implementation must generalize shared send admission, then implement the reviewed parser/controller/UI contract and acceptance matrix. See [closeout evidence](DEVELOPMENT-2026-12-23.md#28-december--pr-validation-closeout).

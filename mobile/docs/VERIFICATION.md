@@ -1,5 +1,9 @@
 # Mobile verification record
 
+## 28 December 2026 — capability design PR validated
+
+[PR #65](https://github.com/austugal/lantern/pull/65) passed [mobile attempt 3](https://github.com/austugal/lantern/actions/runs/51340254412/attempts/3) and Python CI on original source `4b13291ea8068a3da854bcbe1c24600643b62fe1`. The targeted iOS retry built simulator and unsigned-device apps on 27 December at 13:22:10 and 13:25:18 UTC. Earlier successful 227 Flutter tests, Android APK, 13 installed-APK scenarios, two lifecycle tests and both WebView fixtures are retained. Final evidence updates are documentation only. This validates the unchanged application, not negotiation or withdrawal implementation. Main publication remains separate; validated 22 December releases and the pinned hardware baseline remain preserved. See [closeout evidence](../../docs/DEVELOPMENT-2026-12-23.md#28-december--pr-validation-closeout).
+
 ## 27 December 2026 — iOS hosted runner unavailable
 
 PR #65 remains draft and unmerged. Its second iOS attempt was cancelled before executing any step; GitHub check annotations confirm that a hosted runner never acquired the job and report macOS arm64 capacity constraints. One targeted retry is queued as [attempt 3](https://github.com/austugal/lantern/actions/runs/51340254412/attempts/3), job `161142423579`, on unchanged original PR source. Prior Android APK/smoke/lifecycle/WebView, 227 Flutter tests and Python results remain successful; no new execution of those checks is claimed. Both iOS builds remain required. Runner configuration and release gates are unchanged, and the validated 22 December releases and pinned hardware baseline remain preserved. See [exact allocation evidence](../../docs/DEVELOPMENT-2026-12-23.md#27-december--hosted-ios-runner-allocation-failure).

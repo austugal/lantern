@@ -57,3 +57,11 @@ A CI specialist independently reviewed the workflow and allocation evidence and 
 The refreshed signed-out contributor sidebar still displays austugal and Claude; the REST response still lists only austugal (122). Exact Support evidence is updated and remains unsent.
 
 Local evidence checks passed: all seven PR files remain Markdown only, whitespace checks passed and all 174 relative file links resolve. No executable, native, dependency or workflow files differ from the verified main snapshot.
+
+## 28 December — PR validation closeout
+
+Fresh inspection found main unchanged at `7a54b31171648c6f3d6bf00007645a7bc357e72c`, only PR #65 open and no conflicting active Lantern work. Prior mobile/desktop releases remain successful. This run completes the existing capability-design milestone, not a second runtime slice.
+
+[Mobile attempt 3](https://github.com/austugal/lantern/actions/runs/51340254412/attempts/3) succeeded on original source `4b13291ea8068a3da854bcbe1c24600643b62fe1`. Logs for iOS job `161142423579` show Xcode 16.4, simulator build success at **27 December 13:22:10 UTC** and unsigned-device success at **13:25:18 UTC**. The unchanged targeted retry resolves the hosted-runner allocation blocker. Existing successful Android APK, 13 installed-APK scenarios, two lifecycle tests, both WebView fixtures and 227 Flutter tests are retained from attempt 1; Python CI also passed. These checks cover the unchanged application, not the proposed feature's acceptance matrix.
+
+Independent read-only specialist review found no material design merge blocker. Final closeout changes are Markdown only. Main publication remains a separate gate; retain validated 22 December releases and pinned hardware baseline `mobile-preview-68b3a3233a49` until those checks finish. No runtime, native adapter, transport, permission or workflow changes are included. No physical testing or production signing is claimed.
